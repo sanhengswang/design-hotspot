@@ -13,7 +13,7 @@
  },
  "3": {
   "inputs": {
-   "text": "Transform this daytime architectural photograph into golden hour dusk. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, composition, building geometry, timber roof, steel columns, glass facade positions, trees, lawn and the small sign letters on the grass. Change only the lighting and atmosphere: warm low sunset sun, warm orange sky, long soft shadows across the lawn, warm interior lights glowing through the glass facade, sunlit rim light on tree canopies. Preserve crisp photographic detail, natural leaf texture, clean glass reflections, realistic metal railing lines and material grain. Photorealistic professional architectural photography, cinematic golden hour light, ultra detailed, sharp focus.",
+   "text": "Transform this daytime architectural photograph into a dramatic golden sunset. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, wide composition, white curved roof geometry, column positions, landscape terraces, paving lines, trees and people positions. Change only light, sky and material mood: fiery orange sunset clouds, low warm sun raking across the white shell, strong golden rim light, long shadows, warm amber reflections on the plaza, glowing interior light under the roof. Photorealistic professional architectural photography, cinematic high contrast, detailed clouds, high detail.",
    "clip": [
     "1",
     1
@@ -23,7 +23,7 @@
  },
  "4": {
   "inputs": {
-   "text": "low quality, blurry, smeared, painterly, illustration, cartoon, waxy foliage, plastic trees, melted details, distorted architecture, warped mullions, deformed furniture, watermark, text, oversaturated, miniature model, clay render, toy architecture, tilt-shift, people crowds, pink furniture, magenta chairs, red sofas, extra buildings, structure change, different camera angle",
+   "text": "low quality, blurry, distorted, deformed, watermark, text, logo, cartoon, illustration, painting, oversaturated, miniature model, clay render, toy architecture, tilt-shift, plastic foliage, extra buildings, structure change, different camera angle, warped roof, melted geometry, duplicate people, crowd explosion",
    "clip": [
     "1",
     1
@@ -41,8 +41,8 @@
   "inputs": {
    "crop": "center",
    "upscale_method": "lanczos",
-   "width": 1536,
-   "height": 1112,
+   "width": 1216,
+   "height": 592,
    "image": [
     "5",
     0
@@ -69,7 +69,7 @@
  },
  "9": {
   "inputs": {
-   "strength": 0.9,
+   "strength": 0.82,
    "control_net": [
     "8",
     0
@@ -106,13 +106,13 @@
  },
  "11": {
   "inputs": {
-   "denoise": 0.54,
-   "seed": 64001,
+   "denoise": 0.68,
+   "seed": 74201,
    "negative": [
     "9",
     1
    ],
-   "cfg": 5.5,
+   "cfg": 6.5,
    "sampler_name": "dpmpp_2m",
    "latent_image": [
     "10",

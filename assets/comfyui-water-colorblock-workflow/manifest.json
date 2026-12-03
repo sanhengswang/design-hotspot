@@ -1,46 +1,46 @@
 {
   "created_at": "2026-12-03 16:05",
-  "updated_at": "2026-12-03 18:21",
-  "updated_for": "realism revision v4: direct 1536x1112 photo re-render workflow, scene-specific denoise 0.50-0.64, high ControlNet, optional photo upscaling; third-party photographic input remains excluded from zip",
+  "updated_at": "2026-12-03 22:58",
+  "updated_for": "strong-atmosphere revision v5: wide SoFi photo proof, direct 1216x592 photo re-render workflow, dramatic dusk/rain/bluehour denoise 0.68-0.72, ControlNet 0.82, optional photo upscaling; third-party photographic input remains excluded from zip",
   "graph_errors": [],
   "modes": {
     "atmosphere_photo_dusk": {
-      "size": "1536x1112",
-      "denoise": 0.54,
-      "controlnet_strength": 0.9,
-      "seed": 64001,
+      "size": "1216x592",
+      "denoise": 0.68,
+      "controlnet_strength": 0.82,
+      "seed": 74201,
       "steps": 40,
-      "cfg": 5.5,
+      "cfg": 6.5,
       "sampler": "dpmpp_2m",
       "scheduler": "karras"
     },
-    "atmosphere_photo_morning_rain": {
-      "size": "1536x1112",
-      "denoise": 0.5,
-      "controlnet_strength": 0.9,
-      "seed": 64002,
+    "atmosphere_photo_rain": {
+      "size": "1216x592",
+      "denoise": 0.72,
+      "controlnet_strength": 0.82,
+      "seed": 74202,
       "steps": 40,
-      "cfg": 5.5,
+      "cfg": 6.5,
       "sampler": "dpmpp_2m",
       "scheduler": "karras"
     },
     "atmosphere_photo_bluehour": {
-      "size": "1536x1112",
-      "denoise": 0.64,
-      "controlnet_strength": 0.9,
-      "seed": 64003,
+      "size": "1216x592",
+      "denoise": 0.72,
+      "controlnet_strength": 0.82,
+      "seed": 74203,
       "steps": 40,
-      "cfg": 5.5,
+      "cfg": 6.5,
       "sampler": "dpmpp_2m",
       "scheduler": "karras"
     },
     "drift_comparison_same_prompt": {
-      "size": "1536x1112",
+      "size": "1216x592",
       "denoise": 0.95,
-      "controlnet_strength": 0.9,
-      "seed": 64001,
+      "controlnet_strength": 0.82,
+      "seed": 74201,
       "steps": 40,
-      "cfg": 5.5,
+      "cfg": 6.5,
       "sampler": "dpmpp_2m",
       "scheduler": "karras"
     },
@@ -55,22 +55,22 @@
       "scheduler": "karras"
     }
   },
-  "web_proof_postprocess": "single generation outputs at 1536x1112 upscaled with Real-ESRGAN x4plus and downscaled to 2560x1856 for web display; no local retouching, compositing, or manual design edits",
+  "web_proof_postprocess": "single generation outputs at 1216x592 upscaled with Real-ESRGAN x4plus and downscaled to 2432x1184 for web display; no local retouching, compositing, or manual design edits",
   "files": [
     {
       "name": "atmosphere_photo_img2img_controlnet.api.json",
-      "bytes": 3298,
-      "sha256": "be8b072de8bd91999ff2c237cba1f7ade5b8d50366d34822a013e0fe796352fc"
+      "bytes": 3121,
+      "sha256": "1b6453133325923eaee77c8e67fc31a0ee48da442b08f785a401a91c806ba725"
     },
     {
       "name": "atmosphere_photo_img2img_controlnet.ui.json",
-      "bytes": 16097,
-      "sha256": "7edf9c409da7d1b4a2b9c4c2a693fee262f0e7bc33d18aaace3118882ccc7aba"
+      "bytes": 17447,
+      "sha256": "e20d9fef2a4cbe299622f06f9f4900e38cddbd88ef17fdd53ee1b421e6fcbf55"
     },
     {
       "name": "comfyui-water-colorblock-workflow.zip",
-      "bytes": 521662,
-      "sha256": "bb1e58995bea1d924aff6b155bded9dd18fd1b3b933816afc4ececa7f30b2d24"
+      "bytes": 521980,
+      "sha256": "43aef9d8059f70a4e305b79f975aae1c062f65d254647f00baf97677de393b98"
     },
     {
       "name": "LICENSE.txt",
@@ -79,8 +79,8 @@
     },
     {
       "name": "README.md",
-      "bytes": 3137,
-      "sha256": "73e4c929fff754c8bb99c7c470883d63b32809a3ff5136d7bdf7c6d047fec224"
+      "bytes": 3364,
+      "sha256": "386fed1f53a86972b693969e9508a82863971b31cbcacaaab4525a32f3c3f369"
     },
     {
       "name": "water_pavilion_colorblock_control.png",

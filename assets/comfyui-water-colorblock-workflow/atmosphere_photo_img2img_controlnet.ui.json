@@ -210,17 +210,17 @@
      ]
     }
    ],
-   "title": "Positive prompt: preserve first, then realism",
+   "title": "Positive prompt: preserve first, then dramatic dusk",
    "properties": {
     "cnr_id": "comfy-core",
     "ver": "0.3.64",
     "Node name for S&R": "CLIPTextEncode"
    },
    "widgets_values": [
-    "Transform this daytime architectural photograph into golden hour dusk. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, composition, building geometry, timber roof, steel columns, glass facade positions, trees, lawn and the small sign letters on the grass. Change only the lighting and atmosphere: warm low sunset sun, warm orange sky, long soft shadows across the lawn, warm interior lights glowing through the glass facade, sunlit rim light on tree canopies. Preserve crisp photographic detail, natural leaf texture, clean glass reflections, realistic metal railing lines and material grain. Photorealistic professional architectural photography, cinematic golden hour light, ultra detailed, sharp focus."
+    "Transform this daytime architectural photograph into a dramatic golden sunset. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, wide composition, white curved roof geometry, column positions, landscape terraces, paving lines, trees and people positions. Change only light, sky and material mood: fiery orange sunset clouds, low warm sun raking across the white shell, strong golden rim light, long shadows, warm amber reflections on the plaza, glowing interior light under the roof. Photorealistic professional architectural photography, cinematic high contrast, detailed clouds, high detail."
    ],
    "widgets_values_named": {
-    "text": "Transform this daytime architectural photograph into golden hour dusk. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, composition, building geometry, timber roof, steel columns, glass facade positions, trees, lawn and the small sign letters on the grass. Change only the lighting and atmosphere: warm low sunset sun, warm orange sky, long soft shadows across the lawn, warm interior lights glowing through the glass facade, sunlit rim light on tree canopies. Preserve crisp photographic detail, natural leaf texture, clean glass reflections, realistic metal railing lines and material grain. Photorealistic professional architectural photography, cinematic golden hour light, ultra detailed, sharp focus."
+    "text": "Transform this daytime architectural photograph into a dramatic golden sunset. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, wide composition, white curved roof geometry, column positions, landscape terraces, paving lines, trees and people positions. Change only light, sky and material mood: fiery orange sunset clouds, low warm sun raking across the white shell, strong golden rim light, long shadows, warm amber reflections on the plaza, glowing interior light under the roof. Photorealistic professional architectural photography, cinematic high contrast, detailed clouds, high detail."
    },
    "color": "#232",
    "bgcolor": "#353"
@@ -263,10 +263,10 @@
     "Node name for S&R": "CLIPTextEncode"
    },
    "widgets_values": [
-    "low quality, blurry, smeared, painterly, illustration, cartoon, waxy foliage, plastic trees, melted details, distorted architecture, warped mullions, deformed furniture, watermark, text, oversaturated, miniature model, clay render, toy architecture, tilt-shift, people crowds, pink furniture, magenta chairs, red sofas, extra buildings, structure change, different camera angle"
+    "low quality, blurry, distorted, deformed, watermark, text, logo, cartoon, illustration, painting, oversaturated, miniature model, clay render, toy architecture, tilt-shift, plastic foliage, extra buildings, structure change, different camera angle, warped roof, melted geometry, duplicate people, crowd explosion"
    ],
    "widgets_values_named": {
-    "text": "low quality, blurry, smeared, painterly, illustration, cartoon, waxy foliage, plastic trees, melted details, distorted architecture, warped mullions, deformed furniture, watermark, text, oversaturated, miniature model, clay render, toy architecture, tilt-shift, people crowds, pink furniture, magenta chairs, red sofas, extra buildings, structure change, different camera angle"
+    "text": "low quality, blurry, distorted, deformed, watermark, text, logo, cartoon, illustration, painting, oversaturated, miniature model, clay render, toy architecture, tilt-shift, plastic foliage, extra buildings, structure change, different camera angle, warped roof, melted geometry, duplicate people, crowd explosion"
    },
    "color": "#223",
    "bgcolor": "#335"
@@ -303,7 +303,7 @@
      ]
     }
    ],
-   "title": "Scale input to 1152 × 768",
+   "title": "Scale input to 1216 × 592",
    "properties": {
     "cnr_id": "comfy-core",
     "ver": "0.3.64",
@@ -311,14 +311,14 @@
    },
    "widgets_values": [
     "lanczos",
-    1536,
-    1112,
+    1216,
+    592,
     "center"
    ],
    "widgets_values_named": {
     "upscale_method": "lanczos",
-    "width": 1536,
-    "height": 1112,
+    "width": 1216,
+    "height": 592,
     "crop": "center"
    }
   },
@@ -435,12 +435,12 @@
     "Node name for S&R": "ControlNetApplyAdvanced"
    },
    "widgets_values": [
-    0.9,
+    0.82,
     0,
     1
    ],
    "widgets_values_named": {
-    "strength": 0.9,
+    "strength": 0.82,
     "start_percent": 0,
     "end_percent": 1
    }
@@ -542,22 +542,22 @@
     "Node name for S&R": "KSampler"
    },
    "widgets_values": [
-    64001,
+    74201,
     "fixed",
     40,
-    5.5,
+    6.5,
     "dpmpp_2m",
     "karras",
-    0.54
+    0.68
    ],
    "widgets_values_named": {
-    "seed": 64001,
+    "seed": 74201,
     "control_after_generate": "fixed",
     "steps": 40,
-    "cfg": 5.5,
+    "cfg": 6.5,
     "sampler_name": "dpmpp_2m",
     "scheduler": "karras",
-    "denoise": 0.54
+    "denoise": 0.68
    },
    "color": "#322",
    "bgcolor": "#533"
@@ -668,7 +668,7 @@
     "text": ""
    },
    "widgets_values": [
-    "Input idea: use your own reference photo or render. The workflow locks composition with Canny and re-paints only light and atmosphere. Start with the bundled dusk prompt, then adapt it for morning after rain, blue hour, autumn or winter."
+    "Bundled preset reproduces the dramatic dusk proof: wide photo input, 1216x592, denoise 0.68, ControlNet 0.82, cfg 6.5, seed 74201. For rain, keep the same structure lock and replace the positive prompt with: Transform this daytime architectural photograph into a dramatic rainy day just after a heavy shower. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, wide composition, white curved roof geometry, column positions, landscape terraces, paving lines, trees and people positions. Change only weather, light and surface state: dark silver storm clouds, cool desaturated daylight, visibly wet reflective plaza pavement, scattered puddles mirroring the white roof, raindrops and fine mist in the air, saturated dark green planting, moody cinematic atmosphere. Photorealistic professional architectural photography, high detail.\n\nFor blue hour, use: Transform this daytime architectural photograph into dramatic evening blue hour. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, wide composition, white curved roof geometry, column positions, landscape terraces, paving lines, trees and people positions. Change only lighting and atmosphere: deep cobalt blue twilight sky, bright warm golden interior lights glowing under the white shell, elegant exterior accent lights along the plaza and landscape, dark blue-green planting, crisp reflections on the ground, quiet cinematic evening mood. Photorealistic professional architectural photography, high detail.\n\nFor rain or blue hour in this proof, denoise was 0.72; inspect plants, people and small details after crossing 0.65."
    ],
    "color": "#432",
    "bgcolor": "#654"
@@ -693,7 +693,7 @@
     "text": ""
    },
    "widgets_values": [
-    "Method: for finished photos use direct high-resolution img2img, around 1536x1112, denoise 0.50-0.58 and ControlNet 0.9, so texture and structure survive. For a large blue-hour lighting shift, 0.64 can work, but inspect furniture and small details. If VRAM is limited, reduce to 1280x928 rather than raising denoise. Raise denoise toward 0.8 only when the input is an abstract color-block or white-model control image. Change one variable per round. Optional: upscale the final image with a photo upscaler after generation."
+    "Method: this preset is tuned for wide finished photos where a dramatic light/weather shift must remain legible even on a phone thumbnail. Start at 1216x592 for wide images, denoise 0.68, ControlNet 0.82, steps 40, cfg 6.5. If your input is not a wide panorama, keep the width near 1216 but adjust ImageScale height to its aspect ratio instead of center-cropping blindly. Lower denoise toward 0.55 when you need stricter detail preservation; raise toward 0.72 only for large weather or blue-hour shifts. Above 0.65, always inspect whether plants, furniture, paving or small architectural details have been redesigned. Raise denoise toward 0.8 only for abstract color-block or white-model inputs. Change one variable per round. Optional: upscale the final image with a photo upscaler after generation."
    ],
    "color": "#432",
    "bgcolor": "#654"
