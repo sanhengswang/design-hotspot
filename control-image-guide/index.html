@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SU白模到AI效果图：控制图方法与六段式提示词</title>
+<meta name="description" content="已有 SU、Rhino 或 Blender 模型时，先导出白模控制图，再用六段式提示词让 AI 只做材质、光影、植物和氛围。附可复制模板。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sanhengswang.github.io/design-hotspot/control-image-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SU白模到AI效果图：控制图方法与六段式提示词">
+<meta property="og:description" content="已有 SU、Rhino 或 Blender 模型时，先导出白模控制图，再用六段式提示词让 AI 只做材质、光影、植物和氛围。附可复制模板。">
+<meta property="og:url" content="https://sanhengswang.github.io/design-hotspot/control-image-guide/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#28684f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2328684f'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='30' font-family='Arial' font-weight='700' fill='white'%3EAI%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"SU白模到AI效果图：控制图方法与六段式提示词","inLanguage":"zh-CN","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Person","name":"三橫王"},"mainEntityOfPage":"https://sanhengswang.github.io/design-hotspot/control-image-guide/","about":["AI效果图","控制图","SU白模","景观设计","建筑表现"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Design Hotspot","item":"https://sanhengswang.github.io/design-hotspot/"},{"@type":"ListItem","position":2,"name":"控制图方法指南","item":"https://sanhengswang.github.io/design-hotspot/control-image-guide/"}]}]}</script>
+<style>
+:root{--bg:#f6f1e8;--paper:#fffdf8;--ink:#1e2420;--muted:#68736b;--line:#dfd8ca;--accent:#28684f;--accent2:#d97742;--soft:#e8f0ea;--warn:#fff4df;--shadow:0 16px 45px rgba(40,48,42,.10)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top left,#eef5ed 0,#f6f1e8 36%,#f8efe4 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.66}.wrap{max-width:980px;margin:0 auto;padding:24px 18px 46px}.crumbs{font-size:13px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--accent);text-decoration:none}.hero,.card{background:rgba(255,253,248,.94);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.hero{padding:30px;margin-bottom:18px}.eyebrow{display:inline-flex;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:700}.hero h1{margin:15px 0 8px;font-size:clamp(31px,5.2vw,52px);line-height:1.12;letter-spacing:-.035em}.hero p{max-width:760px;margin:0;color:var(--muted);font-size:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{padding:22px;margin-bottom:16px}.card h2{font-size:22px;line-height:1.3;margin:0 0 10px}.card h3{font-size:17px;margin:18px 0 7px}.card p{margin:8px 0;color:#344039}.muted{color:var(--muted)}ol,ul{padding-left:1.25em}li{margin:7px 0}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.step{border:1px solid var(--line);border-radius:15px;background:#fff;padding:14px}.step b{display:block;color:var(--accent);margin-bottom:5px}.step span{font-size:14px;color:var(--muted)}.template{white-space:pre-wrap;background:#17251f;color:#eef7ef;border-radius:16px;padding:16px;font-family:ui-monospace,SFMono-Regular,Consolas,"Microsoft YaHei",monospace;font-size:13px;line-height:1.7;overflow:auto}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px;font-size:14px;cursor:pointer;color:var(--ink)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn:focus-visible{outline:3px solid rgba(217,119,66,.45);outline-offset:2px}.table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.table th,.table td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}.table th{color:var(--accent);font-size:13px}.links{display:grid;gap:10px;margin-top:12px}.linkCard{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:15px;background:#fff;padding:13px}.linkCard:hover{border-color:#9eb5a5;transform:translateY(-1px)}.linkCard strong{display:block;font-size:15px}.linkCard span{display:block;color:var(--muted);font-size:13px;margin-top:3px}.note{background:var(--warn);border:1px solid #eed7aa;border-radius:15px;padding:13px;margin-top:14px}.checks{display:grid;gap:10px;margin-top:12px}.check{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:15px;background:#fff;padding:13px}.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent)}.check strong{display:block}.check span{display:block;color:var(--muted);font-size:14px;margin-top:2px}.score{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border-radius:999px;padding:7px 11px;color:var(--accent);font-weight:700;font-size:14px}.foot{font-size:13px;color:var(--muted);margin-top:18px}@media(max-width:760px){.grid,.flow{grid-template-columns:1fr}.hero{padding:24px}.card{padding:19px}.table{font-size:13px}}
+</style>
+</head><body><main class="wrap">
+<nav class="crumbs" aria-label="面包屑"><a href="../">Design Hotspot</a> / <span>控制图方法</span></nav>
+<header class="hero"><span class="eyebrow">免费指南 · 可复制模板</span><h1>SU白模到AI效果图，先过控制图这一关</h1><p>已经有 SU、Rhino 或 Blender 模型时，直接文生图最容易出现的问题不是不好看，而是方案被改。更稳的做法是先导出控制图，再让支持图像编辑的 AI 做材质、光影、植物和氛围。</p></header>
+<section class="card"><h2>先定空间，再让 AI 表现</h2><p>AI 不知道台阶有几级，不知道水池边界在哪里，也不知道哪根柱子不能省。控制图的作用，就是把这些空间关系先固定下来。后面提示词写得再漂亮，也不能替代这一步。</p><div class="flow"><div class="step"><b>1. 模型视角</b><span>在 SU、Rhino 或 Blender 里定相机、构图和主体比例。</span></div><div class="step"><b>2. 白模控制图</b><span>导出干净视角图，保留关键构件边界和空间关系。</span></div><div class="step"><b>3. AI真实化</b><span>只做材质、光影、植物和氛围，不让 AI 重新设计。</span></div></div></section>
+<section class="card"><h2>六段式提示词骨架</h2><p class="muted">按这个顺序写，出问题后也能知道该改哪一句。方括号内容换成你自己的项目信息。</p><div class="template" id="tpl">这是图像编辑任务，不是重新设计。必须严格保持原图视角、构图、空间比例和构件位置。
+
+任务：在控制图基础上，将画面真实化为【景观/建筑/室内】表现图。
+
+必须保留：【屋顶轮廓】、【台阶层级】、【柱列节奏】、【水体边界】、【构筑物位置】，不得省略、移动或合并。
+
+材质：使用【白色微水泥/清水混凝土/蜂蜜色实木/深色镜面水池/浅色花岗岩铺装】等具体材质，避免塑料感和游戏截图感。
+
+氛围：使用【柔和晨光/阴天漫射光/黄昏低角度光】，阴影细腻自然，植物层次克制，人物只作为尺度参照。
+
+风格：真实、安静、耐看，建筑摄影感，不要旅游区宣传照感。
+
+负面约束：不要重新设计，不要改变主体构件位置，不要省略重复构件，不要加入与原图无关的建筑、水体、道路、人物或装饰。</div><div class="actions"><button class="btn primary" id="copyTpl" type="button">复制模板</button><a class="btn" href="../ai-render-fixer/">打开排错器按症状补约束</a></div></section>
+<section class="card"><h2>常见问题对照</h2><table class="table"><thead><tr><th>现象</th><th>优先检查</th><th>改法</th></tr></thead><tbody><tr><td>屋顶变厚、台阶少一级</td><td>开头有没有硬约束</td><td>点名保留屋顶轮廓和台阶层级，不整段重写。</td></tr><tr><td>材质像塑料</td><td>材质词是否空泛</td><td>把“高级质感”换成具体材料、表面粗糙度和反射控制。</td></tr><tr><td>场地外乱加河流建筑</td><td>负面约束是否具体</td><td>明确场地外只保留草地树林，不生成无关道路、水体和建筑。</td></tr><tr><td>越修越乱</td><td>是否每轮都在重写</td><td>保留上一版结构，一轮只修一类问题。</td></tr></tbody></table><div class="note">如果已经有一张控制图，建议先用排错器按症状生成补充约束。很多人把结构补齐后，自己就能改稳。</div></section>
+<section class="card"><h2>继续看</h2><div class="links"><a class="linkCard" href="../ai-render-fixer/"><strong>免费 AI效果图排错器</strong><span>选择翻车症状，生成可追加到原提示词后的修复约束。</span></a><a class="linkCard" rel="noopener" href="https://zhuankuai.com/o/bread/uzTJbXQjn"><strong>¥1 试读｜控制图提示词方法</strong><span>先看方法是否适合你的图，再决定要不要完整版。</span></a><a class="linkCard" rel="noopener" href="https://zhuankuai.com/o/bread/uMYAcqaU"><strong>¥9.9 完整提示词包｜景观环艺效果图篇</strong><span>包含 8 类场景模板、控制图方法、避坑清单和测试场景源文件。</span></a></div></section>
+<p class="foot">页面最后更新：2026-12-03。内容为原创方法整理，不使用客户项目图纸。</p>
+</main><script>document.getElementById('copyTpl').addEventListener('click',async function(){const t=document.getElementById('tpl').innerText;try{await navigator.clipboard.writeText(t);this.textContent='已复制';setTimeout(()=>this.textContent='复制模板',1200)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('tpl'));const s=getSelection();s.removeAllRanges();s.addRange(r)}});</script></body></html>
