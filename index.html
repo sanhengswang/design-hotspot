@@ -622,4 +622,37 @@ footer b{color:var(--ink)}
     el.style.transitionDelay=(Math.min(i,10)*34)+'ms';io.observe(el);
   });
 })();
-</script></body></html>
+</script><script>
+(function(){
+try{
+var NS='sanhengswang.github.io';
+var base='https://abacus.jasoncameron.dev/hit/'+NS+'/';
+function clean(s){return String(s).replace(/[^a-zA-Z0-9_.-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')}
+var path=location.pathname.replace(/\/index\.html$/,'').replace(/\/+$/,'');
+var page=clean((path||'/').split('/').filter(Boolean).join('-')||'root');
+function hit(key){
+ try{fetch(base+key,{mode:'cors',credentials:'omit',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){}
+}
+var pvKey='pv-'+page;
+try{if(!sessionStorage.getItem(pvKey)){sessionStorage.setItem(pvKey,'1');hit(pvKey)}}catch(e){hit(pvKey)}
+document.addEventListener('click',function(ev){
+ var t=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!t)return;
+ var h=t.href||'',key='';
+ if(h.indexOf('zhuankuai.com/o/bread/uzTJbXQjn')!==-1)key='click-zk-trial';
+ else if(h.indexOf('zhuankuai.com/o/bread/uMYAcqaU')!==-1)key='click-zk-full';
+ else if(h.indexOf('zhuankuai.com/o/bread/uDJW8VBbP')!==-1)key='click-zk-checklist';
+ else if(h.indexOf('zhuankuai.com')!==-1)key='click-zk-other';
+ else if(h.indexOf('/design-hotspot/ai-render-fixer')!==-1)key='click-tool-fixer';
+ else if(h.indexOf('/design-hotspot/control-image-guide')!==-1)key='click-tool-control-guide';
+ else if(h.indexOf('/design-hotspot/drawing-layout-checklist')!==-1)key='click-tool-layout-checklist';
+ else if(h.indexOf('/wanggongzi/')!==-1)key='click-portfolio';
+ if(!key)return;
+ var sk='clk-'+key+'-'+page;
+ try{if(sessionStorage.getItem(sk))return;sessionStorage.setItem(sk,'1')}catch(e){}
+ hit(key);
+},true);
+}catch(e){}
+})();
+</script>
+
+</body></html>

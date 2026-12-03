@@ -45,4 +45,37 @@
 <section class="card"><h2>继续看</h2><div class="links"><a class="linkCard" href="../ai-render-fixer/"><strong>免费 AI效果图排错器</strong><span>选择翻车症状，生成可追加到原提示词后的修复约束。</span></a><a class="linkCard" rel="noopener" href="https://zhuankuai.com/o/bread/uzTJbXQjn"><strong>¥1 试读｜控制图提示词方法</strong><span>先看方法是否适合你的图，再决定要不要完整版。</span></a><a class="linkCard" rel="noopener" href="https://zhuankuai.com/o/bread/uMYAcqaU"><strong>¥9.9 完整提示词包｜景观环艺效果图篇</strong><span>包含 8 类场景模板、控制图方法、避坑清单和测试场景源文件。</span></a></div></section>
 <p class="foot">页面最后更新：2026-12-03。内容为原创方法整理，不使用客户项目图纸。</p>
 <p class="foot">作者作品：<a rel="noopener" href="https://sanhengswang.github.io/wanggongzi/">岩头村环境设计作品站</a></p>
-</main><script>document.getElementById('copyTpl').addEventListener('click',async function(){const t=document.getElementById('tpl').innerText;try{await navigator.clipboard.writeText(t);this.textContent='已复制';setTimeout(()=>this.textContent='复制模板',1200)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('tpl'));const s=getSelection();s.removeAllRanges();s.addRange(r)}});</script></body></html>
+</main><script>document.getElementById('copyTpl').addEventListener('click',async function(){const t=document.getElementById('tpl').innerText;try{await navigator.clipboard.writeText(t);this.textContent='已复制';setTimeout(()=>this.textContent='复制模板',1200)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('tpl'));const s=getSelection();s.removeAllRanges();s.addRange(r)}});</script><script>
+(function(){
+try{
+var NS='sanhengswang.github.io';
+var base='https://abacus.jasoncameron.dev/hit/'+NS+'/';
+function clean(s){return String(s).replace(/[^a-zA-Z0-9_.-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')}
+var path=location.pathname.replace(/\/index\.html$/,'').replace(/\/+$/,'');
+var page=clean((path||'/').split('/').filter(Boolean).join('-')||'root');
+function hit(key){
+ try{fetch(base+key,{mode:'cors',credentials:'omit',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){}
+}
+var pvKey='pv-'+page;
+try{if(!sessionStorage.getItem(pvKey)){sessionStorage.setItem(pvKey,'1');hit(pvKey)}}catch(e){hit(pvKey)}
+document.addEventListener('click',function(ev){
+ var t=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!t)return;
+ var h=t.href||'',key='';
+ if(h.indexOf('zhuankuai.com/o/bread/uzTJbXQjn')!==-1)key='click-zk-trial';
+ else if(h.indexOf('zhuankuai.com/o/bread/uMYAcqaU')!==-1)key='click-zk-full';
+ else if(h.indexOf('zhuankuai.com/o/bread/uDJW8VBbP')!==-1)key='click-zk-checklist';
+ else if(h.indexOf('zhuankuai.com')!==-1)key='click-zk-other';
+ else if(h.indexOf('/design-hotspot/ai-render-fixer')!==-1)key='click-tool-fixer';
+ else if(h.indexOf('/design-hotspot/control-image-guide')!==-1)key='click-tool-control-guide';
+ else if(h.indexOf('/design-hotspot/drawing-layout-checklist')!==-1)key='click-tool-layout-checklist';
+ else if(h.indexOf('/wanggongzi/')!==-1)key='click-portfolio';
+ if(!key)return;
+ var sk='clk-'+key+'-'+page;
+ try{if(sessionStorage.getItem(sk))return;sessionStorage.setItem(sk,'1')}catch(e){}
+ hit(key);
+},true);
+}catch(e){}
+})();
+</script>
+
+</body></html>

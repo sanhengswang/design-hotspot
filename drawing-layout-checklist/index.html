@@ -36,4 +36,37 @@
 <section class="card"><h2>继续看</h2><div class="links"><a class="linkCard" rel="noopener" href="https://zhuankuai.com/o/bread/uDJW8VBbP"><strong>¥4.9 图纸排版自检清单｜20项检查</strong><span>完整 PDF 和浓缩检查卡，包含五种图纸气质的自绘抽象示意。</span></a><a class="linkCard" href="../control-image-guide/"><strong>SU白模到AI效果图控制图指南</strong><span>如果图纸问题出在效果图本身，先检查控制图和提示词结构。</span></a><a class="linkCard" href="../ai-render-fixer/"><strong>免费 AI效果图排错器</strong><span>按症状生成提示词修复约束。</span></a></div></section>
 <p class="foot">页面最后更新：2026-12-03。所有示意为抽象方法说明，不使用他人图纸或客户项目。</p>
 <p class="foot">作者作品：<a rel="noopener" href="https://sanhengswang.github.io/wanggongzi/">岩头村环境设计作品站</a></p>
-</main><script>const boxes=[...document.querySelectorAll('#checks input')];const done=document.getElementById('done');const advice=document.getElementById('advice');function update(){const n=boxes.filter(x=>x.checked).length;done.textContent=n;if(n<4){advice.textContent='少于4项时，先别抠细部。优先修主题、锚点和阅读路径。'}else if(n<6){advice.textContent='主干已经接近成立。接下来只补最弱的一项，不要整体推翻。'}else{advice.textContent='六项都过了。再检查输出尺寸、文字可读性和打印色差。'}}boxes.forEach(x=>x.addEventListener('change',update));</script></body></html>
+</main><script>const boxes=[...document.querySelectorAll('#checks input')];const done=document.getElementById('done');const advice=document.getElementById('advice');function update(){const n=boxes.filter(x=>x.checked).length;done.textContent=n;if(n<4){advice.textContent='少于4项时，先别抠细部。优先修主题、锚点和阅读路径。'}else if(n<6){advice.textContent='主干已经接近成立。接下来只补最弱的一项，不要整体推翻。'}else{advice.textContent='六项都过了。再检查输出尺寸、文字可读性和打印色差。'}}boxes.forEach(x=>x.addEventListener('change',update));</script><script>
+(function(){
+try{
+var NS='sanhengswang.github.io';
+var base='https://abacus.jasoncameron.dev/hit/'+NS+'/';
+function clean(s){return String(s).replace(/[^a-zA-Z0-9_.-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')}
+var path=location.pathname.replace(/\/index\.html$/,'').replace(/\/+$/,'');
+var page=clean((path||'/').split('/').filter(Boolean).join('-')||'root');
+function hit(key){
+ try{fetch(base+key,{mode:'cors',credentials:'omit',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){}
+}
+var pvKey='pv-'+page;
+try{if(!sessionStorage.getItem(pvKey)){sessionStorage.setItem(pvKey,'1');hit(pvKey)}}catch(e){hit(pvKey)}
+document.addEventListener('click',function(ev){
+ var t=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!t)return;
+ var h=t.href||'',key='';
+ if(h.indexOf('zhuankuai.com/o/bread/uzTJbXQjn')!==-1)key='click-zk-trial';
+ else if(h.indexOf('zhuankuai.com/o/bread/uMYAcqaU')!==-1)key='click-zk-full';
+ else if(h.indexOf('zhuankuai.com/o/bread/uDJW8VBbP')!==-1)key='click-zk-checklist';
+ else if(h.indexOf('zhuankuai.com')!==-1)key='click-zk-other';
+ else if(h.indexOf('/design-hotspot/ai-render-fixer')!==-1)key='click-tool-fixer';
+ else if(h.indexOf('/design-hotspot/control-image-guide')!==-1)key='click-tool-control-guide';
+ else if(h.indexOf('/design-hotspot/drawing-layout-checklist')!==-1)key='click-tool-layout-checklist';
+ else if(h.indexOf('/wanggongzi/')!==-1)key='click-portfolio';
+ if(!key)return;
+ var sk='clk-'+key+'-'+page;
+ try{if(sessionStorage.getItem(sk))return;sessionStorage.setItem(sk,'1')}catch(e){}
+ hit(key);
+},true);
+}catch(e){}
+})();
+</script>
+
+</body></html>
