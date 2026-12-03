@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ComfyUI参考图重绘工作流｜构图锁死只换氛围，img2img+ControlNet免费下载</title>
-<meta name="description" content="免费下载原创 ComfyUI 工作流：一张照片或参考图进去，主体构图、建筑轮廓和铺装线由 Canny 强约束，提示词主要换光线天气——黄昏、暴雨、蓝调。1216px 直接生成，SDXL img2img + Canny ControlNet，另含色块控制图参数预设。">
+<meta name="description" content="免费下载原创 ComfyUI 工作流：一张照片或参考图进去，主体构图、建筑轮廓和铺装线由 Canny 强约束，提示词主要换光线天气——黄昏、暴雨、蓝调。1640×800 宽画幅直接生成，SDXL img2img + Canny ControlNet；新版把开放柱廊/玻璃/实墙等材料事实写进正负提示词，另含色块控制图参数预设。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://sanhengswang.github.io/design-hotspot/comfyui-water-workflow/">
 <link rel="icon" type="image/png" href="/design-hotspot/assets/ai-render-fixer-icon.png">
 <meta property="og:title" content="ComfyUI 参考图氛围重绘工作流：构图锁死，只换光线">
-<meta property="og:description" content="原创实测工作流免费下载：照片/参考图 + SDXL img2img + Canny ControlNet，1216px 直接生成，同一构图出黄昏、暴雨、蓝调三种强对比氛围。">
+<meta property="og:description" content="原创实测工作流免费下载：照片/参考图 + SDXL img2img + Canny ControlNet，1640×800 直接生成，同一构图出黄昏、暴雨、蓝调三种强对比氛围，开放柱廊不被误写成玻璃。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sanhengswang.github.io/design-hotspot/comfyui-water-workflow/">
 <meta property="og:image" content="https://sanhengswang.github.io/design-hotspot/assets/proof-atmosphere/out-morning-rain.webp">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ComfyUI参考图氛围重绘工作流：img2img + Canny ControlNet","inLanguage":"zh-CN","author":{"@type":"Person","name":"王涛"},"mainEntityOfPage":"https://sanhengswang.github.io/design-hotspot/comfyui-water-workflow/","about":["ComfyUI","ControlNet","SDXL","景观设计","建筑设计","氛围重绘","图生图"],"isAccessibleForFree":true,"datePublished":"2026-12-03","dateModified":"2026-12-03"},{"@type":"HowTo","name":"导入并运行参考图氛围重绘工作流","inLanguage":"zh-CN","step":[{"@type":"HowToStep","name":"下载工作流包","text":"下载 ZIP 包，解压后得到照片重绘与色块控制两套 UI/API JSON 和说明。"},{"@type":"HowToStep","name":"准备模型","text":"安装 RealVisXL_V4.0、xinsir SDXL Canny ControlNet 和 sdxl_vae_fp16_fix，并放入 ComfyUI 对应模型目录。"},{"@type":"HowToStep","name":"导入工作流","text":"把 UI JSON 拖入 ComfyUI。"},{"@type":"HowToStep","name":"放入自己的参考图","text":"在 Load Image 节点上传你自己的照片或参考图，版权自负。"},{"@type":"HowToStep","name":"运行并单变量迭代","text":"先确认结构锁住，再每轮只改光线氛围中的一个重点。"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"这个工作流包含模型文件吗？","acceptedAnswer":{"@type":"Answer","text":"不包含。ZIP 只有工作流、示例输入和说明；RealVisXL、ControlNet 和 VAE 需要按上游许可自行下载。"}},{"@type":"Question","name":"API JSON 和 UI JSON 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"UI JSON 适合拖进 ComfyUI 编辑；API JSON 适合脚本或二次开发。普通用户优先使用 UI JSON。"}},{"@type":"Question","name":"照片重绘和色块真实化有什么区别？","acceptedAnswer":{"@type":"Answer","text":"同一骨架两种输入：成品照片用中低 denoise 主要换氛围，强天气实测可到 0.68-0.72；抽象色块或白模用高 denoise 真实化材质。输入越抽象，denoise 越高。"}},{"@type":"Question","name":"可以商用吗？","acceptedAnswer":{"@type":"Answer","text":"工作流 JSON 按 CC BY 4.0 分享，需保留署名与来源链接。你用自己的图生成的输出使用权归你；页面演示用的摄影输入图来自 gooood 项目摄影，仅作演示，不可挪用。"}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ComfyUI参考图氛围重绘工作流：img2img + Canny ControlNet","inLanguage":"zh-CN","author":{"@type":"Person","name":"王涛"},"mainEntityOfPage":"https://sanhengswang.github.io/design-hotspot/comfyui-water-workflow/","about":["ComfyUI","ControlNet","SDXL","景观设计","建筑设计","氛围重绘","图生图"],"isAccessibleForFree":true,"datePublished":"2026-12-03","dateModified":"2026-12-03"},{"@type":"HowTo","name":"导入并运行参考图氛围重绘工作流","inLanguage":"zh-CN","step":[{"@type":"HowToStep","name":"下载工作流包","text":"下载 ZIP 包，解压后得到照片重绘与色块控制两套 UI/API JSON 和说明。"},{"@type":"HowToStep","name":"准备模型","text":"安装 RealVisXL_V4.0、xinsir SDXL Canny ControlNet 和 sdxl_vae_fp16_fix，并放入 ComfyUI 对应模型目录。"},{"@type":"HowToStep","name":"导入工作流","text":"把 UI JSON 拖入 ComfyUI。"},{"@type":"HowToStep","name":"放入自己的参考图","text":"在 Load Image 节点上传你自己的照片或参考图，版权自负。"},{"@type":"HowToStep","name":"运行并单变量迭代","text":"先确认结构锁住，再每轮只改光线氛围中的一个重点。"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"这个工作流包含模型文件吗？","acceptedAnswer":{"@type":"Answer","text":"不包含。ZIP 只有工作流、示例输入和说明；RealVisXL、ControlNet 和 VAE 需要按上游许可自行下载。"}},{"@type":"Question","name":"API JSON 和 UI JSON 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"UI JSON 适合拖进 ComfyUI 编辑；API JSON 适合脚本或二次开发。普通用户优先使用 UI JSON。"}},{"@type":"Question","name":"照片重绘和色块真实化有什么区别？","acceptedAnswer":{"@type":"Answer","text":"同一骨架两种输入：成品照片用中低 denoise 主要换氛围，强天气实测用 0.64-0.68，并需写清开放柱廊/玻璃/实墙等材料事实；抽象色块或白模用高 denoise 真实化材质。输入越抽象，denoise 越高。"}},{"@type":"Question","name":"可以商用吗？","acceptedAnswer":{"@type":"Answer","text":"工作流 JSON 按 CC BY 4.0 分享，需保留署名与来源链接。你用自己的图生成的输出使用权归你；页面演示用的摄影输入图来自 gooood 项目摄影，仅作演示，不可挪用。"}}]}]}
 </script>
 <style>
 :root{--paper:#F7F3EA;--ink:#191A1C;--muted:#6E6A60;--line:#D9D1C1;--accent:#9F2D20;--accent2:#315D46;--card:#FFFDF8;--dark:#17181A;--code:#11151A}
@@ -37,8 +37,8 @@ main{padding:30px 0 60px}.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap
 <header><div class="wrap">
 <div class="kicker">COMFYUI IMG2IMG CONTROL WORKFLOW</div>
 <h1>构图锁死，氛围换光：ComfyUI 参考图重绘工作流</h1>
-<p class="lede">一张照片或参考图进去，主体构图、建筑轮廓、柱位和铺装线由 Canny 强约束，提示词主要换光线天气——黄昏、暴雨、蓝调傍晚。同一套骨架也能把色块控制图真实化。全部本机跑通，下面是 1216×592 直接生成后再统一超分的高清结果。</p>
-<div class="nav"><a href="../assets/comfyui-water-colorblock-workflow/comfyui-water-colorblock-workflow.zip?v=20261203sofi" download>下载 ZIP 包</a><a href="../prompt-examples/">看提示词实测</a><a href="../ai-render-fixer/">打开免费排错器</a><span>本机 SDXL 实测 · 1216px 直接生成</span></div>
+<p class="lede">一张照片或参考图进去，主体构图、建筑轮廓、柱位和铺装线由 Canny 强约束，提示词主要换光线天气——黄昏、暴雨、蓝调傍晚。同一套骨架也能把色块控制图真实化。全部本机跑通，下面是 1640×800 直接生成后再统一超分的高清结果。</p>
+<div class="nav"><a href="../assets/comfyui-water-colorblock-workflow/comfyui-water-colorblock-workflow.zip?v=20261203openfacade" download>下载 ZIP 包</a><a href="../prompt-examples/">看提示词实测</a><a href="../ai-render-fixer/">打开免费排错器</a><span>本机 SDXL 实测 · 1640px 宽画幅直接生成</span></div>
 </div></header>
 <main><div class="wrap">
 <section class="hero" aria-labelledby="download-title">
@@ -46,17 +46,17 @@ main{padding:30px 0 60px}.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap
 <h2 id="download-title">下载什么</h2>
 <p class="small">ZIP 约 0.5 MB。同一工作流骨架两套预设：照片氛围重绘 + 色块控制图真实化。普通用户用 UI JSON 拖进 ComfyUI 即可。</p>
 <div class="download">
-<a class="primary" href="../assets/comfyui-water-colorblock-workflow/comfyui-water-colorblock-workflow.zip?v=20261203sofi" download><strong>完整工作流包 ZIP</strong><span>两套 UI/API JSON + 色块示例输入 + 说明</span></a>
-<a href="../assets/comfyui-water-colorblock-workflow/atmosphere_photo_img2img_controlnet.ui.json?v=20261203sofi" download><strong>只要照片重绘 UI JSON</strong><span>参考图换氛围，强对比实测预设</span></a>
-<a href="../assets/comfyui-water-colorblock-workflow/water_pavilion_colorblock_img2img_controlnet.ui.json?v=20261203sofi" download><strong>只要色块真实化 UI JSON</strong><span>白模/色块控制图，高 denoise</span></a>
-<a href="../assets/comfyui-water-colorblock-workflow/README.md?v=20261203sofi" download><strong>查看离线 README</strong><span>模型、两种模式参数、许可与边界</span></a>
+<a class="primary" href="../assets/comfyui-water-colorblock-workflow/comfyui-water-colorblock-workflow.zip?v=20261203openfacade" download><strong>完整工作流包 ZIP</strong><span>两套 UI/API JSON + 色块示例输入 + 说明</span></a>
+<a href="../assets/comfyui-water-colorblock-workflow/atmosphere_photo_img2img_controlnet.ui.json?v=20261203openfacade" download><strong>只要照片重绘 UI JSON</strong><span>参考图换氛围，强对比实测预设</span></a>
+<a href="../assets/comfyui-water-colorblock-workflow/water_pavilion_colorblock_img2img_controlnet.ui.json?v=20261203openfacade" download><strong>只要色块真实化 UI JSON</strong><span>白模/色块控制图，高 denoise</span></a>
+<a href="../assets/comfyui-water-colorblock-workflow/README.md?v=20261203openfacade" download><strong>查看离线 README</strong><span>模型、两种模式参数、许可与边界</span></a>
 </div>
-<p class="hash">ZIP SHA256：43aef9d8059f70a4e305b79f975aae1c062f65d254647f00baf97677de393b98</p>
+<p class="hash">ZIP SHA256：4df9742c2887d1c26aec232183afde68c2b6e39de4d43483c72f8a91a5f7d7e3</p>
 </div>
 <div class="card hero-method" aria-labelledby="method-title">
 <div class="eyebrow">METHOD FIRST</div>
 <h2 id="method-title">提示词管氛围，Canny 管构图</h2>
-<p>这个包的价值不是"图生图变漂亮"，而是把约束拆干净：结构交给 Canny 线条硬锁，提示词只负责描述你要的光。改光不改骨，才是可复用的工作流。</p>
+<p>这个包的价值不是"图生图变漂亮"，而是把约束拆干净：结构交给 Canny 线条硬锁，材料事实写进正负提示词，提示词再描述你要的光。Canny 不懂“镂空”和“玻璃”的区别，这一层必须由你写清楚。</p>
 <div class="metric-row" aria-label="工作流验证摘要">
 <div class="metric"><strong>2 路</strong><span>latent + Canny 双约束</span></div>
 <div class="metric"><strong>1 次</strong><span>单种子一次生成，统一超分</span></div>
@@ -64,7 +64,7 @@ main{padding:30px 0 60px}.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap
 </div>
 <ul class="checklist">
 <li>构图、建筑几何、树位由 Canny 强约束</li>
-<li>提示词只写光线、时间、天气、材质</li>
+<li>提示词写清光线、天气，也写清立面/材料事实</li>
 <li>每轮只改一个变量，不整段推翻重写</li>
 </ul>
 <div class="mini-flow" aria-label="简化工作流"><span>参考照片</span><i>→</i><span>Canny 结构线</span><i>→</i><span>受控重绘换光</span></div>
@@ -73,27 +73,27 @@ main{padding:30px 0 60px}.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap
 <section class="proof-panel" aria-labelledby="proof-title">
 <div class="proof-head">
 <div class="proof-title"><div class="eyebrow">REAL OUTPUT PROOF</div><h2 id="proof-title">输入是参考摄影，<br>输出是暴雨、黄昏和蓝调</h2></div>
-<p>第一张是项目摄影参考图。后面三张都是本机 SDXL img2img + Canny 在 1216×592 下的单次生成结果，不做局部修图、叠图或手动改设计；为了网页清晰度统一做了 Real-ESRGAN 超分并缩回 2432px。这版故意把天气变化做强，让手机小图也能一眼看懂差异：主体构图和屋顶轮廓基本稳定，但高 denoise 下植物、人物和小细部仍可能漂移，所以参数页也保留了翻车对照。点击图片可打开 2432px 高清原图。</p>
+<p>第一张是项目摄影参考图。后面三张都是本机 SDXL img2img + Canny 在 1640×800 下的单次生成结果，不做局部修图、叠图或手动改设计；为了网页清晰度统一做了 Real-ESRGAN 超分并缩回 2432px。这版重点不是单纯把天气做猛，而是把原建筑真实的开放柱廊、硬质屋顶接缝和架空层关系保住：外立面不是玻璃幕墙，正负提示词都按这个物理事实写。点击图片可打开 2432px 高清原图。</p>
 </div>
 <div class="proof-visual">
 <figure class="proof-frame input-frame">
-<div class="proof-imgwrap"><img src="../assets/proof-atmosphere/ref-input-daytime.webp?v=20261203sofi" alt="SoFi 体育场外部白色曲面屋顶与好莱坞公园景观摄影参考图" width="2432" height="1184"><span class="proof-badge">输入 · 参考摄影</span></div>
+<div class="proof-imgwrap"><img src="../assets/proof-atmosphere/ref-input-daytime.webp?v=20261203openfacade" alt="SoFi 体育场外部白色曲面屋顶与好莱坞公园景观摄影参考图" width="2432" height="1184"><span class="proof-badge">输入 · 参考摄影</span></div>
 <figcaption><strong>输入只需要一张构图好的图。</strong>照片、实景参考、已有的效果图都可以。<span class="src-credit">参考摄影：洛杉矶 SoFi 体育场 / HKS Architects + Studio-MLA，摄影 Nic Lehoux，图源 gooood，仅作方法演示，侵删</span></figcaption>
 </figure>
 <div class="proof-arrow" aria-hidden="true"><span>→</span><small>img2img<br>+ Canny</small></div>
 <figure class="proof-frame output-frame">
-<div class="proof-imgwrap"><img src="../assets/proof-atmosphere/out-morning-rain.webp?v=20261203sofi" alt="同一构图经 AI 重绘后的暴雨效果，乌云压低广场湿滑反射建筑轮廓保持稳定" width="2432" height="1184" loading="lazy"><span class="proof-badge dark">输出 · 暴雨单次生成</span></div>
-<figcaption><strong>暴雨版本。</strong>乌云、湿地反射、雨伞人群一次出来。手机小图上也能一眼看出天气变了。</figcaption>
+<div class="proof-imgwrap"><img src="../assets/proof-atmosphere/out-morning-rain.webp?v=20261203openfacade" alt="同一构图经 AI 重绘后的暴雨效果，乌云压低广场湿滑反射建筑轮廓保持稳定" width="2432" height="1184" loading="lazy"><span class="proof-badge dark">输出 · 暴雨单次生成</span></div>
+<figcaption><strong>暴雨版本。</strong>乌云、湿地反射、雨伞人群一次出来；右侧柱廊仍是空气和树影，没有被封成玻璃。</figcaption>
 </figure>
 </div>
 <div class="proof-strip">
 <figure class="proof-frame output-frame">
-<div class="proof-imgwrap"><img src="../assets/proof-atmosphere/out-dusk.webp?v=20261203sofi" alt="同一构图经 AI 重绘后的黄昏效果，暖色夕照和室内灯光亮起" width="2432" height="1184" loading="lazy"><span class="proof-badge dark">输出 · 黄昏</span></div>
+<div class="proof-imgwrap"><img src="../assets/proof-atmosphere/out-dusk.webp?v=20261203openfacade" alt="同一构图经 AI 重绘后的黄昏效果，暖色夕照和室内灯光亮起" width="2432" height="1184" loading="lazy"><span class="proof-badge dark">输出 · 黄昏</span></div>
 <figcaption><strong>同一输入，提示词换几个词</strong>——黄昏：暖光沿屋顶边缘扫过，广场出现长影和暖反射。</figcaption>
 </figure>
 <figure class="proof-frame output-frame">
-<div class="proof-imgwrap"><img src="../assets/proof-atmosphere/out-bluehour.webp?v=20261203sofi" alt="同一构图经 AI 重绘后的蓝调傍晚效果，深蓝天空下玻璃幕墙暖光亮起" width="2432" height="1184" loading="lazy"><span class="proof-badge dark">输出 · 蓝调傍晚</span></div>
-<figcaption><strong>再换几个词</strong>——蓝调傍晚：天空转深蓝，室内暖光从玻璃里透出来。</figcaption>
+<div class="proof-imgwrap"><img src="../assets/proof-atmosphere/out-bluehour.webp?v=20261203openfacade" alt="同一构图经 AI 重绘后的蓝调傍晚效果，深蓝天空下开放柱廊暖光亮起" width="2432" height="1184" loading="lazy"><span class="proof-badge dark">输出 · 蓝调傍晚</span></div>
+<figcaption><strong>再换几个词</strong>——蓝调傍晚：天空转深蓝，暖光从开放架空层和柱廊里透出来。</figcaption>
 </figure>
 </div>
 </section>
@@ -111,8 +111,8 @@ main{padding:30px 0 60px}.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap
 </section>
 <section class="card">
 <h2>工作流在做什么</h2>
-<div class="flow" aria-label="工作流节点顺序"><span>Load Image</span><span>→</span><span>Scale 1216×592</span><span>→</span><span>Canny 提线</span><span>→</span><span>ControlNet 0.82</span><span>→</span><span>VAE Encode</span><span>→</span><span>img2img denoise 0.68</span><span>→</span><span>Save</span></div>
-<p>关键在于两条路同时约束：一路把输入图编码进 latent，保留颜色和构图底子；另一路用 Canny 提取线条，通过 ControlNet 强化建筑轮廓、柱位、铺装和细部位置。常规轻改光可以把 denoise 压在 0.50–0.64；本页这种“手机小图也要一眼看懂”的强天气变化实测提高到 0.68–0.72，代价是必须检查植物、人物和小构件有没有被改掉。</p>
+<div class="flow" aria-label="工作流节点顺序"><span>Load Image</span><span>→</span><span>Scale 1640×800</span><span>→</span><span>Canny 提线</span><span>→</span><span>ControlNet 0.95–1.0</span><span>→</span><span>VAE Encode</span><span>→</span><span>img2img denoise 0.64–0.68</span><span>→</span><span>Save</span></div>
+<p>关键在于三条约束同时成立：latent 保留颜色和构图底子，Canny 强化建筑轮廓、柱位、铺装和细部位置，正负提示词写清材料事实。Canny 只知道这里有线，不知道线后面是空气、玻璃还是实墙；所以开放柱廊必须在正向写 open-air colonnade / dark open gaps，在负向排除 glass curtain wall / sealed glazing。成品照片实测 denoise 0.64–0.68、ControlNet 0.95–1.0 可以兼顾强天气和立面细节；再往上必须逐张检查屋顶接缝、柱廊和铺装有没有被重画。</p>
 <p class="small">输入越抽象，denoise 越要高；输入越是成品照片，denoise 越要低。这是整个包最重要的一句话——所以 ZIP 里给了两套参数预设。</p>
 </section>
 </div>
@@ -131,11 +131,11 @@ main{padding:30px 0 60px}.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap
 <h3>两套复现参数</h3>
 <table><tbody>
 <tr><th></th><td><strong>照片重绘</strong> / 色块真实化</td></tr>
-<tr><th>输入尺寸</th><td>1216×592 / 1152×768</td></tr>
+<tr><th>输入尺寸</th><td>1640×800 / 1152×768</td></tr>
 <tr><th>Canny</th><td>0.08 / 0.32（两者相同）</td></tr>
-<tr><th>ControlNet strength</th><td>0.82 / 0.82</td></tr>
-<tr><th>denoise</th><td><strong>0.68–0.72</strong>（强天气用大值；保守轻改光可降到 0.55–0.64） / 0.82</td></tr>
-<tr><th>steps / cfg</th><td>40 / 6.5（照片）；34 / 6.5（色块）</td></tr>
+<tr><th>ControlNet strength</th><td>0.95–1.0 / 0.82</td></tr>
+<tr><th>denoise</th><td><strong>0.64–0.68</strong>（开放立面/细部优先；保守轻改光可降到 0.55–0.62） / 0.82</td></tr>
+<tr><th>steps / cfg</th><td>36 / 6.5（照片）；34 / 6.5（色块）</td></tr>
 <tr><th>sampler</th><td>dpmpp_2m / karras</td></tr>
 <tr><th>seed</th><td>74201–74203 / 42001</td></tr>
 </tbody></table>
@@ -156,7 +156,7 @@ main{padding:30px 0 60px}.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap
 <h2>常见问题</h2>
 <details><summary>这个工作流包含模型文件吗？</summary><p>不包含。ZIP 只有工作流、示例输入和说明；RealVisXL、ControlNet 和 VAE 需要按上游许可自行下载。</p></details>
 <details><summary>API JSON 和 UI JSON 有什么区别？</summary><p>UI JSON 适合拖进 ComfyUI 编辑；API JSON 适合脚本或二次开发。普通用户优先使用 UI JSON。</p></details>
-<details><summary>照片重绘和色块真实化有什么区别？</summary><p>同一骨架两种输入：成品照片用中低 denoise 主要换氛围；保守轻改光可先从 0.55–0.64 试，本页强天气实测用 0.68–0.72。抽象色块或白模用高 denoise（0.8 左右）真实化材质。输入越抽象，denoise 越高；denoise 越高，细部漂移风险越大。</p></details>
+<details><summary>照片重绘和色块真实化有什么区别？</summary><p>同一骨架两种输入：成品照片用中低 denoise 主要换氛围；本页强天气实测用 0.64–0.68，并把开放柱廊事实写进正负提示词；保守轻改光可先从 0.55–0.62 试。抽象色块或白模用高 denoise（0.8 左右）真实化材质。输入越抽象，denoise 越高；denoise 越高，细部漂移风险越大。</p></details>
 <details><summary>演示图和我自己的输出可以商用吗？</summary><p>工作流 JSON 按 CC BY 4.0 分享，需保留署名"三橫王"和来源链接。你用自己的图生成的输出，使用权归你。页面演示的输入摄影图来自 gooood 项目摄影（已标注项目与事务所），仅作方法演示，不随 ZIP 分发，请勿挪用。</p></details>
 </section>
 <p class="foot">作者作品：<a rel="noopener" href="https://sanhengswang.github.io/wanggongzi/">岩头村环境设计作品站</a> · 方法指南：<a href="../control-image-guide/">SU白模控制图指南</a> · <a href="../prompt-examples/">提示词示例与实测</a></p>

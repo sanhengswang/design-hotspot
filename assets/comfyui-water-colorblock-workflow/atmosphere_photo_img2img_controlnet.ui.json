@@ -1,6 +1,6 @@
 {
  "id": "84b9148f-29c9-4ac6-84cf-9534bb5d6829",
- "revision": 4,
+ "revision": 5,
  "last_node_id": 23,
  "last_link_id": 17,
  "nodes": [
@@ -217,10 +217,10 @@
     "Node name for S&R": "CLIPTextEncode"
    },
    "widgets_values": [
-    "Transform this daytime architectural photograph into a dramatic golden sunset. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, wide composition, white curved roof geometry, column positions, landscape terraces, paving lines, trees and people positions. Change only light, sky and material mood: fiery orange sunset clouds, low warm sun raking across the white shell, strong golden rim light, long shadows, warm amber reflections on the plaza, glowing interior light under the roof. Photorealistic professional architectural photography, cinematic high contrast, detailed clouds, high detail."
+    "Edit this architectural photograph into a dramatic golden sunset. Preserve exact camera angle, white curved shell roof, panel seams, hard edges, column positions, landscape terraces, paving lines, trees and people positions. The perimeter is an open-air colonnade with tall structural fins and dark open gaps, not glass. Keep those open voids visible. Change only light, sky and material mood: fiery orange sunset clouds, low warm sun raking across the white shell, golden rim light, long shadows, warm amber plaza reflections, glowing light under the roof. Photorealistic architectural photography, crisp detail."
    ],
    "widgets_values_named": {
-    "text": "Transform this daytime architectural photograph into a dramatic golden sunset. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, wide composition, white curved roof geometry, column positions, landscape terraces, paving lines, trees and people positions. Change only light, sky and material mood: fiery orange sunset clouds, low warm sun raking across the white shell, strong golden rim light, long shadows, warm amber reflections on the plaza, glowing interior light under the roof. Photorealistic professional architectural photography, cinematic high contrast, detailed clouds, high detail."
+    "text": "Edit this architectural photograph into a dramatic golden sunset. Preserve exact camera angle, white curved shell roof, panel seams, hard edges, column positions, landscape terraces, paving lines, trees and people positions. The perimeter is an open-air colonnade with tall structural fins and dark open gaps, not glass. Keep those open voids visible. Change only light, sky and material mood: fiery orange sunset clouds, low warm sun raking across the white shell, golden rim light, long shadows, warm amber plaza reflections, glowing light under the roof. Photorealistic architectural photography, crisp detail."
    },
    "color": "#232",
    "bgcolor": "#353"
@@ -263,10 +263,10 @@
     "Node name for S&R": "CLIPTextEncode"
    },
    "widgets_values": [
-    "low quality, blurry, distorted, deformed, watermark, text, logo, cartoon, illustration, painting, oversaturated, miniature model, clay render, toy architecture, tilt-shift, plastic foliage, extra buildings, structure change, different camera angle, warped roof, melted geometry, duplicate people, crowd explosion"
+    "glass curtain wall, reflective glazing, sealed windows, solid facade, missing columns, erased panel seams, plastic shell, erased texture, softened architectural details, redesigned roof, warped geometry, melted structure, blurry, low quality, cartoon, illustration, painting, watermark, text, logo, extra buildings, structure change, different camera angle, plastic foliage, duplicate people"
    ],
    "widgets_values_named": {
-    "text": "low quality, blurry, distorted, deformed, watermark, text, logo, cartoon, illustration, painting, oversaturated, miniature model, clay render, toy architecture, tilt-shift, plastic foliage, extra buildings, structure change, different camera angle, warped roof, melted geometry, duplicate people, crowd explosion"
+    "text": "glass curtain wall, reflective glazing, sealed windows, solid facade, missing columns, erased panel seams, plastic shell, erased texture, softened architectural details, redesigned roof, warped geometry, melted structure, blurry, low quality, cartoon, illustration, painting, watermark, text, logo, extra buildings, structure change, different camera angle, plastic foliage, duplicate people"
    },
    "color": "#223",
    "bgcolor": "#335"
@@ -311,14 +311,14 @@
    },
    "widgets_values": [
     "lanczos",
-    1216,
-    592,
+    1640,
+    800,
     "center"
    ],
    "widgets_values_named": {
     "upscale_method": "lanczos",
-    "width": 1216,
-    "height": 592,
+    "width": 1640,
+    "height": 800,
     "crop": "center"
    }
   },
@@ -435,12 +435,12 @@
     "Node name for S&R": "ControlNetApplyAdvanced"
    },
    "widgets_values": [
-    0.82,
+    0.98,
     0,
     1
    ],
    "widgets_values_named": {
-    "strength": 0.82,
+    "strength": 0.98,
     "start_percent": 0,
     "end_percent": 1
    }
@@ -544,20 +544,20 @@
    "widgets_values": [
     74201,
     "fixed",
-    40,
+    36,
     6.5,
     "dpmpp_2m",
     "karras",
-    0.68
+    0.64
    ],
    "widgets_values_named": {
     "seed": 74201,
     "control_after_generate": "fixed",
-    "steps": 40,
+    "steps": 36,
     "cfg": 6.5,
     "sampler_name": "dpmpp_2m",
     "scheduler": "karras",
-    "denoise": 0.68
+    "denoise": 0.64
    },
    "color": "#322",
    "bgcolor": "#533"
@@ -642,10 +642,10 @@
     "Node name for S&R": "SaveImage"
    },
    "widgets_values": [
-    "atmosphere_rerender"
+    "atmosphere_openfacade_rerender"
    ],
    "widgets_values_named": {
-    "filename_prefix": "atmosphere_rerender"
+    "filename_prefix": "atmosphere_openfacade_rerender"
    }
   },
   {
@@ -668,7 +668,7 @@
     "text": ""
    },
    "widgets_values": [
-    "Bundled preset reproduces the dramatic dusk proof: wide photo input, 1216x592, denoise 0.68, ControlNet 0.82, cfg 6.5, seed 74201. For rain, keep the same structure lock and replace the positive prompt with: Transform this daytime architectural photograph into a dramatic rainy day just after a heavy shower. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, wide composition, white curved roof geometry, column positions, landscape terraces, paving lines, trees and people positions. Change only weather, light and surface state: dark silver storm clouds, cool desaturated daylight, visibly wet reflective plaza pavement, scattered puddles mirroring the white roof, raindrops and fine mist in the air, saturated dark green planting, moody cinematic atmosphere. Photorealistic professional architectural photography, high detail.\n\nFor blue hour, use: Transform this daytime architectural photograph into dramatic evening blue hour. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, wide composition, white curved roof geometry, column positions, landscape terraces, paving lines, trees and people positions. Change only lighting and atmosphere: deep cobalt blue twilight sky, bright warm golden interior lights glowing under the white shell, elegant exterior accent lights along the plaza and landscape, dark blue-green planting, crisp reflections on the ground, quiet cinematic evening mood. Photorealistic professional architectural photography, high detail.\n\nFor rain or blue hour in this proof, denoise was 0.72; inspect plants, people and small details after crossing 0.65."
+    "Bundled preset reproduces the open-facade dusk proof: wide finished photo input, 1640x800, denoise 0.64, ControlNet 0.98, cfg 6.5, seed 74201. The important change is semantic honesty: if the real facade is an open colonnade, the prompt must say open-air colonnade, structural fins and dark open gaps; the negative must reject glass curtain wall and sealed glazing. Canny locks lines, but it does not know whether a facade is air, glass or solid wall.\n\nFor rain, use the same structure paragraph and change only the weather sentence: dark silver storm clouds, cool desaturated daylight, wet reflective plaza pavement, puddles, fine mist and saturated dark green planting. Rain proof used denoise 0.68, ControlNet 1.0, seed 74202.\n\nFor blue hour, use deep cobalt twilight sky, warm golden light inside the open covered plaza and discreet exterior accent lights. Blue-hour proof used denoise 0.66, ControlNet 1.0, seed 74203."
    ],
    "color": "#432",
    "bgcolor": "#654"
@@ -693,7 +693,7 @@
     "text": ""
    },
    "widgets_values": [
-    "Method: this preset is tuned for wide finished photos where a dramatic light/weather shift must remain legible even on a phone thumbnail. Start at 1216x592 for wide images, denoise 0.68, ControlNet 0.82, steps 40, cfg 6.5. If your input is not a wide panorama, keep the width near 1216 but adjust ImageScale height to its aspect ratio instead of center-cropping blindly. Lower denoise toward 0.55 when you need stricter detail preservation; raise toward 0.72 only for large weather or blue-hour shifts. Above 0.65, always inspect whether plants, furniture, paving or small architectural details have been redesigned. Raise denoise toward 0.8 only for abstract color-block or white-model inputs. Change one variable per round. Optional: upscale the final image with a photo upscaler after generation."
+    "Method: for finished photos use direct high-resolution img2img, around 1640x800 for wide panoramas, denoise 0.60-0.68 and ControlNet 0.95-1.0. Do not raise denoise just to make the weather louder; first write the physical truth of the building into the prompt. If the facade is open air, say open-air colonnade and dark gaps, and put glass curtain wall / sealed glazing in the negative. If it really is glass, say glass. Canny preserves positions and edges, not material logic. Lower denoise toward 0.55 when small architectural details matter; raise toward 0.72 only after checking that the facade, roof seams, columns and paving are not being redesigned. If VRAM is limited, reduce resolution before raising denoise. Change one variable per round. Optional: upscale the final image with a photo upscaler after generation."
    ],
    "color": "#432",
    "bgcolor": "#654"

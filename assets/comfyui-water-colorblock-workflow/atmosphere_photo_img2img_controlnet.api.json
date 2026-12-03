@@ -13,7 +13,7 @@
  },
  "3": {
   "inputs": {
-   "text": "Transform this daytime architectural photograph into a dramatic golden sunset. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, wide composition, white curved roof geometry, column positions, landscape terraces, paving lines, trees and people positions. Change only light, sky and material mood: fiery orange sunset clouds, low warm sun raking across the white shell, strong golden rim light, long shadows, warm amber reflections on the plaza, glowing interior light under the roof. Photorealistic professional architectural photography, cinematic high contrast, detailed clouds, high detail.",
+   "text": "Edit this architectural photograph into a dramatic golden sunset. Preserve exact camera angle, white curved shell roof, panel seams, hard edges, column positions, landscape terraces, paving lines, trees and people positions. The perimeter is an open-air colonnade with tall structural fins and dark open gaps, not glass. Keep those open voids visible. Change only light, sky and material mood: fiery orange sunset clouds, low warm sun raking across the white shell, golden rim light, long shadows, warm amber plaza reflections, glowing light under the roof. Photorealistic architectural photography, crisp detail.",
    "clip": [
     "1",
     1
@@ -23,7 +23,7 @@
  },
  "4": {
   "inputs": {
-   "text": "low quality, blurry, distorted, deformed, watermark, text, logo, cartoon, illustration, painting, oversaturated, miniature model, clay render, toy architecture, tilt-shift, plastic foliage, extra buildings, structure change, different camera angle, warped roof, melted geometry, duplicate people, crowd explosion",
+   "text": "glass curtain wall, reflective glazing, sealed windows, solid facade, missing columns, erased panel seams, plastic shell, erased texture, softened architectural details, redesigned roof, warped geometry, melted structure, blurry, low quality, cartoon, illustration, painting, watermark, text, logo, extra buildings, structure change, different camera angle, plastic foliage, duplicate people",
    "clip": [
     "1",
     1
@@ -41,8 +41,8 @@
   "inputs": {
    "crop": "center",
    "upscale_method": "lanczos",
-   "width": 1216,
-   "height": 592,
+   "width": 1640,
+   "height": 800,
    "image": [
     "5",
     0
@@ -69,7 +69,7 @@
  },
  "9": {
   "inputs": {
-   "strength": 0.82,
+   "strength": 0.98,
    "control_net": [
     "8",
     0
@@ -106,7 +106,7 @@
  },
  "11": {
   "inputs": {
-   "denoise": 0.68,
+   "denoise": 0.64,
    "seed": 74201,
    "negative": [
     "9",
@@ -126,7 +126,7 @@
     "1",
     0
    ],
-   "steps": 40,
+   "steps": 36,
    "scheduler": "karras"
   },
   "class_type": "KSampler"
@@ -150,7 +150,7 @@
     "12",
     0
    ],
-   "filename_prefix": "atmosphere_rerender"
+   "filename_prefix": "sofi_open_dusk_74201"
   },
   "class_type": "SaveImage"
  }
