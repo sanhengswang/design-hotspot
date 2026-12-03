@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ComfyUI景观建筑效果图工作流｜色块控制图+ControlNet下载</title>
-<meta name="description" content="免费下载原创 ComfyUI 工作流：用简单色块控制图、SDXL img2img 和 Canny ControlNet 生成结构更稳定的景观建筑效果图。含输入图、UI/API JSON、嵌入工作流示例 PNG 与参数说明。">
+<title>ComfyUI参考图重绘工作流｜构图锁死只换氛围，img2img+ControlNet免费下载</title>
+<meta name="description" content="免费下载原创 ComfyUI 工作流：一张照片或参考图进去，构图、建筑、树位全部锁住，提示词只换光线氛围——黄昏、雨后、蓝调。SDXL img2img + Canny ControlNet，另含色块控制图参数预设。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://sanhengswang.github.io/design-hotspot/comfyui-water-workflow/">
 <link rel="icon" type="image/png" href="/design-hotspot/assets/ai-render-fixer-icon.png">
-<meta property="og:title" content="ComfyUI 色块控制图景观建筑效果图工作流">
-<meta property="og:description" content="原创实测工作流免费下载：色块控制图 + SDXL img2img + Canny ControlNet，先保结构，再真实化材质和环境。">
+<meta property="og:title" content="ComfyUI 参考图氛围重绘工作流：构图锁死，只换光线">
+<meta property="og:description" content="原创实测工作流免费下载：照片/参考图 + SDXL img2img + Canny ControlNet，同一构图出黄昏、雨后、蓝调三种氛围。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sanhengswang.github.io/design-hotspot/comfyui-water-workflow/">
-<meta property="og:image" content="https://sanhengswang.github.io/design-hotspot/assets/proof-water/water-final-stable.webp">
+<meta property="og:image" content="https://sanhengswang.github.io/design-hotspot/assets/proof-atmosphere/out-dusk.webp">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ComfyUI景观建筑效果图工作流：色块控制图 + Canny ControlNet","inLanguage":"zh-CN","author":{"@type":"Person","name":"王涛"},"mainEntityOfPage":"https://sanhengswang.github.io/design-hotspot/comfyui-water-workflow/","about":["ComfyUI","ControlNet","SDXL","景观设计","建筑效果图","色块控制图"],"isAccessibleForFree":true,"datePublished":"2026-12-03","dateModified":"2026-12-03"},{"@type":"HowTo","name":"导入并运行色块控制图效果图工作流","inLanguage":"zh-CN","step":[{"@type":"HowToStep","name":"下载工作流包","text":"下载 ZIP 包，解压后得到 UI JSON、API JSON、示例输入图和嵌入工作流的示例 PNG。"},{"@type":"HowToStep","name":"准备模型","text":"安装 RealVisXL_V4.0、xinsir SDXL Canny ControlNet 和 sdxl_vae_fp16_fix，并放入 ComfyUI 对应模型目录。"},{"@type":"HowToStep","name":"导入工作流","text":"把 UI JSON 或嵌入工作流的示例 PNG 拖入 ComfyUI。"},{"@type":"HowToStep","name":"放入控制图","text":"把示例色块控制图放入 ComfyUI input 文件夹，或在 Load Image 节点重新上传自己的控制图。"},{"@type":"HowToStep","name":"运行并单变量迭代","text":"先确认结构稳定，再每轮只修环境、植物或人物中的一个重点。"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"这个工作流包含模型文件吗？","acceptedAnswer":{"@type":"Answer","text":"不包含。ZIP 只有工作流、示例输入输出和说明；RealVisXL、ControlNet 和 VAE 需要按上游许可自行下载。"}},{"@type":"Question","name":"API JSON 和 UI JSON 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"UI JSON 适合拖进 ComfyUI 编辑；API JSON 适合脚本或二次开发。普通用户优先使用 UI JSON 或嵌入工作流的 PNG。"}},{"@type":"Question","name":"它能直接把平面图变成效果图吗？","acceptedAnswer":{"@type":"Answer","text":"不能。它适合白模、体块或简单色块控制图，不负责理解复杂平面图语义。"}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ComfyUI参考图氛围重绘工作流：img2img + Canny ControlNet","inLanguage":"zh-CN","author":{"@type":"Person","name":"王涛"},"mainEntityOfPage":"https://sanhengswang.github.io/design-hotspot/comfyui-water-workflow/","about":["ComfyUI","ControlNet","SDXL","景观设计","建筑设计","氛围重绘","图生图"],"isAccessibleForFree":true,"datePublished":"2026-12-03","dateModified":"2026-12-03"},{"@type":"HowTo","name":"导入并运行参考图氛围重绘工作流","inLanguage":"zh-CN","step":[{"@type":"HowToStep","name":"下载工作流包","text":"下载 ZIP 包，解压后得到照片重绘与色块控制两套 UI/API JSON 和说明。"},{"@type":"HowToStep","name":"准备模型","text":"安装 RealVisXL_V4.0、xinsir SDXL Canny ControlNet 和 sdxl_vae_fp16_fix，并放入 ComfyUI 对应模型目录。"},{"@type":"HowToStep","name":"导入工作流","text":"把 UI JSON 拖入 ComfyUI。"},{"@type":"HowToStep","name":"放入自己的参考图","text":"在 Load Image 节点上传你自己的照片或参考图，版权自负。"},{"@type":"HowToStep","name":"运行并单变量迭代","text":"先确认结构锁住，再每轮只改光线氛围中的一个重点。"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"这个工作流包含模型文件吗？","acceptedAnswer":{"@type":"Answer","text":"不包含。ZIP 只有工作流、示例输入和说明；RealVisXL、ControlNet 和 VAE 需要按上游许可自行下载。"}},{"@type":"Question","name":"API JSON 和 UI JSON 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"UI JSON 适合拖进 ComfyUI 编辑；API JSON 适合脚本或二次开发。普通用户优先使用 UI JSON。"}},{"@type":"Question","name":"照片重绘和色块真实化有什么区别？","acceptedAnswer":{"@type":"Answer","text":"同一骨架两种输入：成品照片用低 denoise 只换氛围；抽象色块或白模用高 denoise 真实化材质。输入越抽象，denoise 越高。"}},{"@type":"Question","name":"可以商用吗？","acceptedAnswer":{"@type":"Answer","text":"工作流 JSON 按 CC BY 4.0 分享，需保留署名与来源链接。你用自己的图生成的输出使用权归你；页面演示用的摄影输入图来自 gooood 项目摄影，仅作演示，不可挪用。"}}]}]}
 </script>
 <style>
 :root{--paper:#F7F3EA;--ink:#191A1C;--muted:#6E6A60;--line:#D9D1C1;--accent:#9F2D20;--accent2:#315D46;--card:#FFFDF8;--dark:#17181A;--code:#11151A}
@@ -22,57 +22,98 @@
 body{background:var(--paper);color:var(--ink);font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible{outline:3px solid #C96342;outline-offset:3px}.wrap{max-width:1060px;margin:auto;padding:0 22px}header{padding:54px 0 30px;border-bottom:1px solid var(--line)}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--accent2);text-transform:uppercase}h1{font-size:clamp(32px,5vw,58px);line-height:1.12;letter-spacing:-.04em;margin:10px 0 14px}.lede{font-size:18px;color:var(--muted);max-width:790px}.nav{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}.nav a,.nav span{border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:#fff;font-size:14px;min-height:32px}.nav span{color:var(--muted)}
-main{padding:30px 0 60px}.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:stretch;margin:20px 0 28px}.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 36px rgba(40,31,20,.06)}.panel h2,.card h2{font-size:25px;line-height:1.28;margin-bottom:10px}.small{font-size:14px;color:var(--muted)}.download{display:grid;gap:10px;margin:18px 0}.download a{display:flex;justify-content:space-between;gap:14px;align-items:center;border:1px solid #BFAE96;border-radius:14px;padding:12px 14px;background:#fff;color:var(--ink);font-weight:750;min-height:48px}.download a strong{color:var(--accent2)}.download a span{font-size:13px;color:var(--muted);font-weight:500;text-align:right}.download a.primary{background:var(--dark);color:#FFF7E8;border-color:var(--dark)}.download a.primary strong,.download a.primary span{color:#FFD4A8}.hash{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);word-break:break-all}.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.compare img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.compare figcaption{padding:10px 12px;font-size:13px;line-height:1.55;color:var(--muted)}
+main{padding:30px 0 60px}.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:stretch;margin:20px 0 28px}.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 36px rgba(40,31,20,.06)}.panel h2,.card h2{font-size:25px;line-height:1.28;margin-bottom:10px}.small{font-size:14px;color:var(--muted)}.download{display:grid;gap:10px;margin:18px 0}.download a{display:flex;justify-content:space-between;gap:14px;align-items:center;border:1px solid #BFAE96;border-radius:14px;padding:12px 14px;background:#fff;color:var(--ink);font-weight:750;min-height:48px}.download a strong{color:var(--accent2)}.download a span{font-size:13px;color:var(--muted);font-weight:500;text-align:right}.download a.primary{background:var(--dark);color:#FFF7E8;border-color:var(--dark)}.download a.primary strong,.download a.primary span{color:#FFD4A8}.hash{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);word-break:break-all}
 .notice{border-left:4px solid var(--accent);background:#fff;padding:15px 18px;margin:20px 0}.grid{display:grid;gap:22px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:20px}.steps{counter-reset:step;list-style:none;display:grid;gap:10px;margin-top:12px}.steps li{position:relative;padding:12px 12px 12px 48px;background:#fff;border:1px solid var(--line);border-radius:14px}.steps li:before{counter-increment:step;content:counter(step);position:absolute;left:13px;top:13px;width:24px;height:24px;border-radius:50%;background:var(--accent2);color:white;text-align:center;font:800 13px/24px sans-serif}table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;font-size:14px;table-layout:fixed}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}code{overflow-wrap:anywhere;word-break:break-all}.panel,.card,.twocol>*{min-width:0}th{background:#EDE4D4;color:#493F31}tr:last-child td{border-bottom:0}.code{font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);color:#F3EFE7;border-radius:14px;padding:13px 15px;overflow:auto}.flow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.flow span{border:1px solid #C9BBA4;background:#fff;border-radius:999px;padding:6px 10px;font-size:13px}.cta{margin-top:32px;border-radius:22px;background:var(--dark);color:#F7F3EA;padding:24px}.cta a{color:#FFD4A8;font-weight:800}.faq{margin-top:34px}.faq details{border-top:1px solid var(--line);padding:14px 0}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:800}.foot{margin-top:34px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
-@media(max-width:760px){.hero,.twocol,.compare{grid-template-columns:1fr}header{padding-top:38px}.panel,.card{padding:19px}.download a{align-items:flex-start;flex-direction:column;gap:3px}.download a span{text-align:left}table.models,table.models tbody,table.models tr,table.models td{display:block;width:100%}table.models thead{display:none}table.models tr{border-bottom:1px solid var(--line);padding:8px 0}table.models tr:last-child{border-bottom:0}table.models td{border-bottom:0;padding:5px 12px}table.models td:before{content:attr(data-label);display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:1px}}
+@media(max-width:760px){.hero,.twocol{grid-template-columns:1fr}header{padding-top:38px}.panel,.card{padding:19px}.download a{align-items:flex-start;flex-direction:column;gap:3px}.download a span{text-align:left}table.models,table.models tbody,table.models tr,table.models td{display:block;width:100%}table.models thead{display:none}table.models tr{border-bottom:1px solid var(--line);padding:8px 0}table.models tr:last-child{border-bottom:0}table.models td{border-bottom:0;padding:5px 12px}table.models td:before{content:attr(data-label);display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:1px}}
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--accent2);text-transform:uppercase;margin-bottom:7px}.hero-method p{color:var(--muted);font-size:15px}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0 14px}.metric{border:1px solid var(--line);border-radius:14px;background:#fff;padding:11px 12px;min-width:0}.metric strong{display:block;font-size:24px;line-height:1;color:var(--accent2);letter-spacing:-.03em}.metric span{display:block;margin-top:5px;font-size:12px;line-height:1.35;color:var(--muted)}.checklist{list-style:none;margin-top:12px;display:grid;gap:8px}.checklist li{position:relative;padding-left:24px;font-size:14px;line-height:1.55}.checklist li:before{content:"";position:absolute;left:0;top:.42em;width:15px;height:15px;border-radius:50%;background:var(--accent2)}.checklist li:after{content:"";position:absolute;left:4px;top:.64em;width:6px;height:3px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.mini-flow{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:16px}.mini-flow span{border:1px solid #C9BBA4;background:#fff;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700}.mini-flow i{color:var(--accent2);font-style:normal;font-weight:900}
+.proof-panel{margin:22px 0;padding:clamp(20px,3vw,32px);border-radius:26px;background:linear-gradient(135deg,#FFFDF8 0%,#F4EFE3 100%);border:1px solid #CFC3AE;box-shadow:0 18px 44px rgba(48,39,25,.08)}.proof-head{display:grid;grid-template-columns:1fr minmax(260px,.55fr);gap:18px;align-items:end;margin-bottom:20px}.proof-head h2{font-size:clamp(26px,3.4vw,42px);line-height:1.14;letter-spacing:-.035em}.proof-head p{font-size:15px;line-height:1.7;color:var(--muted);margin:0}
+.proof-visual{display:grid;grid-template-columns:minmax(0,.82fr) 72px minmax(0,1.18fr);gap:14px;align-items:center}.proof-frame{margin:0;min-width:0}.proof-imgwrap{position:relative;overflow:hidden;cursor:zoom-in;border-radius:18px;background:#DDE4E2;border:1px solid rgba(42,54,48,.16);box-shadow:0 12px 30px rgba(38,45,40,.12)}.proof-imgwrap img{display:block;width:100%;height:auto;aspect-ratio:48/35;object-fit:cover}.input-frame .proof-imgwrap{box-shadow:0 8px 22px rgba(38,45,40,.09)}.output-frame .proof-imgwrap{border-color:rgba(49,93,70,.34);box-shadow:0 18px 42px rgba(38,65,52,.18)}.proof-badge{position:absolute;left:12px;top:12px;border-radius:999px;padding:6px 10px;background:rgba(255,253,248,.9);color:#315D46;font-size:12px;font-weight:850;letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.08);backdrop-filter:blur(6px)}.proof-badge.dark{background:rgba(23,24,26,.82);color:#FFF4DF}.proof-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--accent2);text-align:center}.proof-arrow span{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--accent2);color:#fff;font-size:29px;line-height:1;box-shadow:0 10px 22px rgba(49,93,70,.24)}.proof-arrow small{font-size:11px;line-height:1.25;font-weight:800;color:#587064}.proof-frame figcaption{padding:11px 4px 0;font-size:13px;line-height:1.58;color:var(--muted)}.proof-frame figcaption strong{color:var(--ink)}.src-credit{display:block;margin-top:4px;font-size:12px;color:#8A8478}
+.proof-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.proof-strip .proof-imgwrap img{aspect-ratio:48/35}
+@media(max-width:860px){.proof-head{grid-template-columns:1fr}.proof-visual{grid-template-columns:1fr}.proof-strip{grid-template-columns:1fr}.proof-arrow{flex-direction:row;padding:2px 0}.proof-arrow span{transform:rotate(90deg);width:40px;height:40px;font-size:24px}.proof-arrow small{text-align:left}.metric-row{grid-template-columns:1fr}.proof-panel{padding:19px;border-radius:22px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<div class="kicker">COMFYUI CONTROL IMAGE WORKFLOW</div>
-<h1>色块控制图 → 效果图：ComfyUI 工作流免费下载</h1>
-<p class="lede">一个已经本地跑通的原创 SDXL img2img + Canny ControlNet 工作流。它不是“万能咒语”，而是把视角、屋顶、柱阵、平台、水面和汀步先锁住，再真实化材质与环境。</p>
-<div class="nav"><a href="../assets/comfyui-water-colorblock-workflow/comfyui-water-colorblock-workflow.zip" download>下载 ZIP 包</a><a href="../prompt-examples/">看完整翻车修复实测</a><a href="../ai-render-fixer/">打开免费排错器</a><span>原创自建场景 · 无客户项目图</span></div>
+<div class="kicker">COMFYUI IMG2IMG CONTROL WORKFLOW</div>
+<h1>构图锁死，氛围换光：ComfyUI 参考图重绘工作流</h1>
+<p class="lede">一张照片或参考图进去，构图、建筑、树位、草坪上的字母全部不动，只有光线氛围被提示词换掉——黄昏、雨后清晨、蓝调傍晚。同一套骨架也能把色块控制图真实化。全部本机跑通，下面是单次生成后统一超分的高清结果。</p>
+<div class="nav"><a href="../assets/comfyui-water-colorblock-workflow/comfyui-water-colorblock-workflow.zip" download>下载 ZIP 包</a><a href="../prompt-examples/">看提示词实测</a><a href="../ai-render-fixer/">打开免费排错器</a><span>本机 SDXL 实测 · 单次生成统一超分</span></div>
 </div></header>
 <main><div class="wrap">
 <section class="hero" aria-labelledby="download-title">
 <div class="panel">
 <h2 id="download-title">下载什么</h2>
-<p class="small">ZIP 约 1.6 MB。推荐普通用户用 UI JSON 或嵌入工作流的 PNG；API JSON 留给脚本和二次开发。</p>
+<p class="small">ZIP 约 0.5 MB。同一工作流骨架两套预设：照片氛围重绘 + 色块控制图真实化。普通用户用 UI JSON 拖进 ComfyUI 即可。</p>
 <div class="download">
-<a class="primary" href="../assets/comfyui-water-colorblock-workflow/comfyui-water-colorblock-workflow.zip" download><strong>完整工作流包 ZIP</strong><span>UI/API JSON + 输入图 + 示例 PNG + 说明</span></a>
-<a href="../assets/comfyui-water-colorblock-workflow/water_pavilion_colorblock_img2img_controlnet.ui.json" download><strong>只要 UI workflow JSON</strong><span>拖进 ComfyUI 编辑</span></a>
-<a href="../assets/comfyui-water-colorblock-workflow/water_pavilion_final_example_with_workflow.png" download><strong>只要嵌入工作流 PNG</strong><span>可拖入 ComfyUI 还原节点</span></a>
-<a href="../assets/comfyui-water-colorblock-workflow/water_pavilion_colorblock_img2img_controlnet.api.json" download><strong>只要 API JSON</strong><span>脚本调用 / 二次开发</span></a>
-<a href="../assets/comfyui-water-colorblock-workflow/README.md" download><strong>查看离线 README</strong><span>模型、参数、许可与边界</span></a>
+<a class="primary" href="../assets/comfyui-water-colorblock-workflow/comfyui-water-colorblock-workflow.zip" download><strong>完整工作流包 ZIP</strong><span>两套 UI/API JSON + 色块示例输入 + 说明</span></a>
+<a href="../assets/comfyui-water-colorblock-workflow/atmosphere_photo_img2img_controlnet.ui.json" download><strong>只要照片重绘 UI JSON</strong><span>参考图换氛围，低 denoise</span></a>
+<a href="../assets/comfyui-water-colorblock-workflow/water_pavilion_colorblock_img2img_controlnet.ui.json" download><strong>只要色块真实化 UI JSON</strong><span>白模/色块控制图，高 denoise</span></a>
+<a href="../assets/comfyui-water-colorblock-workflow/README.md" download><strong>查看离线 README</strong><span>模型、两种模式参数、许可与边界</span></a>
 </div>
-<p class="hash">ZIP SHA256：ee6f8e1dff060456609729e743f1bde9a39aac73a48e5827841c32867b14e110</p>
+<p class="hash">ZIP SHA256：00105016a6cab9b9cbd7a12a5d2a15866b0ddcc13a2a7aa6a567fa88a1d5eb8a</p>
 </div>
-<div class="card" aria-labelledby="proof-title">
-<h2 id="proof-title">输入不是照片，也能给 AI 足够语义</h2>
-<div class="compare">
-<figure><img src="../assets/proof-water/water-colorblock-control.webp" alt="滨水展亭色块控制图，蓝色水面、绿色树木和浅色平台" width="960" height="640"><figcaption>输入：简单色块控制图。蓝色是水，绿色是树，浅色是平台/铺装。</figcaption></figure>
-<figure><img src="../assets/proof-water/water-final-stable.webp" alt="根据滨水展亭色块控制图生成的结构稳定效果图" width="1152" height="768" loading="lazy"><figcaption>输出：视角、屋顶、柱阵、台阶、平台、水面和汀步保持稳定；树木仍偏简化，页面不把它吹成完美照片。</figcaption></figure>
+<div class="card hero-method" aria-labelledby="method-title">
+<div class="eyebrow">METHOD FIRST</div>
+<h2 id="method-title">提示词管氛围，Canny 管构图</h2>
+<p>这个包的价值不是"图生图变漂亮"，而是把约束拆干净：结构交给 Canny 线条硬锁，提示词只负责描述你要的光。改光不改骨，才是可复用的工作流。</p>
+<div class="metric-row" aria-label="工作流验证摘要">
+<div class="metric"><strong>2 路</strong><span>latent + Canny 双约束</span></div>
+<div class="metric"><strong>1 次</strong><span>单种子一次生成，统一超分</span></div>
+<div class="metric"><strong>0</strong><span>缺失节点 / 执行报错</span></div>
 </div>
+<ul class="checklist">
+<li>构图、建筑几何、树位由 Canny 锁死</li>
+<li>提示词只写光线、时间、天气、材质</li>
+<li>每轮只改一个变量，不整段推翻重写</li>
+</ul>
+<div class="mini-flow" aria-label="简化工作流"><span>参考照片</span><i>→</i><span>Canny 结构线</span><i>→</i><span>低强度重绘换光</span></div>
 </div>
 </section>
-<div class="notice"><strong>先说清楚：</strong>这个包不包含模型文件，也不能把复杂平面图直接“读懂”成效果图。它适合白模、体块、SU/Rhino/Blender 截图或简单色块控制图。客户项目、他人毕设和未授权图纸不要塞进公开示例里冒充原创。</div>
+<section class="proof-panel" aria-labelledby="proof-title">
+<div class="proof-head">
+<div class="proof-title"><div class="eyebrow">REAL OUTPUT PROOF</div><h2 id="proof-title">输入是白天，<br>输出是黄昏、雨后和蓝调</h2></div>
+<p>左边是一张白天的项目摄影参考图。右边三张全部是本机 SDXL img2img + Canny 单次生成，没有局部修图、没有叠图、没有反复抽卡；为了网页清晰度统一做了 Real-ESRGAN 超分。注意看：建筑、树、栏杆、草坪上的字母位置都没动，动的只有光。点击图片可打开 2560px 高清原图。</p>
+</div>
+<div class="proof-visual">
+<figure class="proof-frame input-frame">
+<div class="proof-imgwrap"><img src="../assets/proof-atmosphere/ref-input-daytime.webp" alt="白天自然光下的麓湖红石 CorNori 木结构建筑摄影参考图" width="1700" height="1232"><span class="proof-badge">输入 · 白天参考摄影</span></div>
+<figcaption><strong>输入只需要一张构图好的图。</strong>照片、实景参考、已有的效果图都可以。<span class="src-credit">参考摄影：麓湖红石 CorNori · 口口建筑，图源 gooood，仅作方法演示，侵删</span></figcaption>
+</figure>
+<div class="proof-arrow" aria-hidden="true"><span>→</span><small>img2img<br>+ Canny</small></div>
+<figure class="proof-frame output-frame">
+<div class="proof-imgwrap"><img src="../assets/proof-atmosphere/out-dusk.webp" alt="同一构图经 AI 重绘后的黄昏金色时刻效果，建筑树木位置不变光线转为暖色夕阳" width="2560" height="1856" loading="lazy"><span class="proof-badge dark">输出 · 黄昏单次生成</span></div>
+<figcaption><strong>黄昏金色时刻。</strong>暖光落在树冠和木屋顶上，草坪拖出长影。构图一毫米没动。</figcaption>
+</figure>
+</div>
+<div class="proof-strip">
+<figure class="proof-frame output-frame">
+<div class="proof-imgwrap"><img src="../assets/proof-atmosphere/out-morning-rain.webp" alt="同一构图经 AI 重绘后的雨后清晨效果，光线清冷植物湿润" width="2560" height="1856" loading="lazy"><span class="proof-badge dark">输出 · 雨后清晨</span></div>
+<figcaption><strong>同一输入，提示词换几个词</strong>——雨后清晨：冷调柔光，植物更润，空气干净。</figcaption>
+</figure>
+<figure class="proof-frame output-frame">
+<div class="proof-imgwrap"><img src="../assets/proof-atmosphere/out-bluehour.webp" alt="同一构图经 AI 重绘后的蓝调傍晚效果，深蓝色天空室内暖光亮起" width="2560" height="1856" loading="lazy"><span class="proof-badge dark">输出 · 蓝调傍晚</span></div>
+<figcaption><strong>再换几个词</strong>——蓝调傍晚：天空转深蓝，室内暖光从玻璃里透出来。</figcaption>
+</figure>
+</div>
+</section>
+<div class="notice"><strong>先说清楚：</strong>这个包不包含模型文件。演示输入图是 gooood 的项目摄影（已标注，仅作演示），ZIP 里不会给你别人的图——参考图请用你自己拍的或有权使用的。客户项目、他人作品不要塞进来冒充原创。</div>
 <div class="twocol">
 <section class="card">
 <h2>5 步跑起来</h2>
 <ol class="steps">
 <li>下载 ZIP 包并解压。</li>
 <li>安装 RealVisXL_V4.0、xinsir SDXL Canny ControlNet、sdxl_vae_fp16_fix。</li>
-<li>把 UI JSON 或嵌入工作流的示例 PNG 拖入 ComfyUI。</li>
-<li>把示例色块控制图放入 ComfyUI <span class="code" style="display:inline;padding:1px 5px;border-radius:6px">input</span> 文件夹，或在 Load Image 节点上传自己的控制图。</li>
-<li>运行后先检查结构，再每轮只修环境、植物或人物中的一个重点。</li>
+<li>把照片重绘 UI JSON 拖入 ComfyUI。</li>
+<li>在 Load Image 节点上传你自己的参考照片或效果图。</li>
+<li>运行后先检查结构是否锁住，再每轮只改光线氛围中的一个重点。</li>
 </ol>
 </section>
 <section class="card">
 <h2>工作流在做什么</h2>
-<div class="flow" aria-label="工作流节点顺序"><span>Load Image</span><span>→</span><span>Scale 1152×768</span><span>→</span><span>Canny 提线</span><span>→</span><span>ControlNet 0.88</span><span>→</span><span>VAE Encode</span><span>→</span><span>img2img denoise 0.72</span><span>→</span><span>Save</span></div>
-<p>关键在于两条路同时约束：一路把输入图编码进 latent，保留颜色和构图；另一路用 Canny 提取线条，通过 ControlNet 强化屋顶、柱阵、水面边界和汀步位置。</p>
-<p class="small">UI workflow 已在本地 ComfyUI 实测导入并执行：16 个界面节点、17 条连线、无缺失节点；可还原为 13 个执行节点，提交后 node_errors 为空并产出示例图。</p>
+<div class="flow" aria-label="工作流节点顺序"><span>Load Image</span><span>→</span><span>Scale 1280×928</span><span>→</span><span>Canny 提线</span><span>→</span><span>ControlNet 0.90</span><span>→</span><span>VAE Encode</span><span>→</span><span>img2img denoise 0.50</span><span>→</span><span>Save</span></div>
+<p>关键在于两条路同时约束：一路把输入图编码进 latent，保留颜色和构图底子；另一路用 Canny 提取线条，通过 ControlNet 强化建筑轮廓、树形和细部位置。denoise 压在 0.50–0.56，光氛围换得掉，结构跑不了。</p>
+<p class="small">输入越抽象，denoise 越要高；输入越是成品照片，denoise 越要低。这是整个包最重要的一句话——所以 ZIP 里给了两套参数预设。</p>
 </section>
 </div>
 <section class="card" style="margin-top:22px">
@@ -87,23 +128,24 @@ main{padding:30px 0 60px}.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap
 </tbody></table>
 </div>
 <div>
-<h3>复现实例参数</h3>
+<h3>两套复现参数</h3>
 <table><tbody>
-<tr><th>输入尺寸</th><td>1152 × 768</td></tr>
-<tr><th>Canny</th><td>low 0.08 / high 0.32</td></tr>
-<tr><th>ControlNet strength</th><td>0.88</td></tr>
-<tr><th>denoise</th><td>0.72</td></tr>
-<tr><th>steps / cfg</th><td>30 / 6</td></tr>
-<tr><th>sampler / scheduler</th><td>dpmpp_2m / karras</td></tr>
-<tr><th>seed</th><td>20261205</td></tr>
+<tr><th></th><td><strong>照片重绘</strong> / 色块真实化</td></tr>
+<tr><th>输入尺寸</th><td>1280×928 / 1152×768</td></tr>
+<tr><th>Canny</th><td>0.08 / 0.32（两者相同）</td></tr>
+<tr><th>ControlNet strength</th><td>0.90 / 0.82</td></tr>
+<tr><th>denoise</th><td><strong>0.50–0.56</strong> / 0.82</td></tr>
+<tr><th>steps / cfg</th><td>42 / 5.0（照片）；34 / 6.5（色块）</td></tr>
+<tr><th>sampler</th><td>dpmpp_2m / karras</td></tr>
+<tr><th>seed</th><td>64011–64013 / 42001</td></tr>
 </tbody></table>
 </div>
 </div>
 </section>
 <section class="card" style="margin-top:22px">
-<h2>为什么不用纯白模？</h2>
-<p>纯白模可以表达几何，但几乎不告诉 AI 哪里是水、树、铺装和天空。实测里，纯白模硬约束能稳住结构，却容易留下灰背景；简单色块控制图虽然“丑”，却能给模型更多语义，最后反而更稳。</p>
-<p>完整翻车序列在 <a href="../prompt-examples/">提示词示例与实测页</a>：自由度过高会怎样改跑设计，img2img 怎样先稳结构，色块控制图又怎样补上材质语义。</p>
+<h2>什么场景适合用参考图重绘</h2>
+<p>你手里已经有一张构图满意的图——自己拍的照片、公司项目实景、或者一版还可以但氛围不对的效果图。客户想"看看黄昏的感觉""有没有雨后更干净的效果"，传统做法是回渲染器里重新调光渲染几小时。这个工作流的做法是：图扔进去，提示词改几个词，一两分钟出一张同构图的新氛围。</p>
+<p>反过来的场景——从白模、体块或色块控制图生成第一版效果图——用 ZIP 里的色块真实化预设，方法细节在 <a href="../control-image-guide/">SU白模控制图指南</a>和 <a href="../prompt-examples/">提示词示例与实测页</a>。</p>
 </section>
 <section class="cta">
 <h2>如果你不想每次自己拆这些约束</h2>
@@ -112,13 +154,31 @@ main{padding:30px 0 60px}.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap
 </section>
 <section class="faq">
 <h2>常见问题</h2>
-<details><summary>这个工作流包含模型文件吗？</summary><p>不包含。ZIP 只有工作流、示例输入输出和说明；RealVisXL、ControlNet 和 VAE 需要按上游许可自行下载。</p></details>
-<details><summary>API JSON 和 UI JSON 有什么区别？</summary><p>UI JSON 适合拖进 ComfyUI 编辑；API JSON 适合脚本或二次开发。普通用户优先使用 UI JSON 或嵌入工作流的 PNG。</p></details>
-<details><summary>它能直接把平面图变成效果图吗？</summary><p>不能。它适合白模、体块或简单色块控制图，不负责理解复杂平面图语义。</p></details>
-<details><summary>可以商用吗？</summary><p>工作流 JSON、示例输入图和示例输出图按 CC BY 4.0 分享，可自由使用和改编，但需保留署名“三橫王”和来源链接。模型文件遵守各自上游许可。</p></details>
+<details><summary>这个工作流包含模型文件吗？</summary><p>不包含。ZIP 只有工作流、示例输入和说明；RealVisXL、ControlNet 和 VAE 需要按上游许可自行下载。</p></details>
+<details><summary>API JSON 和 UI JSON 有什么区别？</summary><p>UI JSON 适合拖进 ComfyUI 编辑；API JSON 适合脚本或二次开发。普通用户优先使用 UI JSON。</p></details>
+<details><summary>照片重绘和色块真实化有什么区别？</summary><p>同一骨架两种输入：成品照片用低 denoise（0.50–0.56）只换氛围；抽象色块或白模用高 denoise（0.8 左右）真实化材质。输入越抽象，denoise 越高。</p></details>
+<details><summary>演示图和我自己的输出可以商用吗？</summary><p>工作流 JSON 按 CC BY 4.0 分享，需保留署名"三橫王"和来源链接。你用自己的图生成的输出，使用权归你。页面演示的输入摄影图来自 gooood 项目摄影（已标注项目与事务所），仅作方法演示，不随 ZIP 分发，请勿挪用。</p></details>
 </section>
 <p class="foot">作者作品：<a rel="noopener" href="https://sanhengswang.github.io/wanggongzi/">岩头村环境设计作品站</a> · 方法指南：<a href="../control-image-guide/">SU白模控制图指南</a> · <a href="../prompt-examples/">提示词示例与实测</a></p>
 </div></main>
+
+<script>
+(function(){
+function zoomable(img){
+ if(!img||img.closest('a'))return;
+ var a=document.createElement('a');
+ a.href=img.currentSrc||img.src;
+ a.target='_blank';
+ a.rel='noopener';
+ a.className='image-zoom-link';
+ a.setAttribute('aria-label','打开高清原图');
+ img.parentNode.insertBefore(a,img);
+ a.appendChild(img);
+}
+document.querySelectorAll('.proof-imgwrap img,.proofgrid img').forEach(zoomable);
+})();
+</script>
+
 <script>
 (function(){
 try{
@@ -134,9 +194,8 @@ document.addEventListener('click',function(ev){
  var t=ev.target&&ev.target.closest?ev.target.closest('a[href],button[id]'):null;if(!t)return;
  var h=t.href||'',key='';
  if(h.indexOf('comfyui-water-colorblock-workflow.zip')!==-1)key='event-download-workflow-zip';
+ else if(h.indexOf('atmosphere_photo_img2img_controlnet.ui.json')!==-1)key='event-download-atmosphere-ui';
  else if(h.indexOf('water_pavilion_colorblock_img2img_controlnet.ui.json')!==-1)key='event-download-workflow-ui';
- else if(h.indexOf('water_pavilion_final_example_with_workflow.png')!==-1)key='event-download-workflow-png';
- else if(h.indexOf('water_pavilion_colorblock_img2img_controlnet.api.json')!==-1)key='event-download-workflow-api';
  else if(h.indexOf('zhuankuai.com/o/bread/uzTJbXQjn')!==-1)key='click-zk-trial';
  else if(h.indexOf('zhuankuai.com/o/bread/uMYAcqaU')!==-1)key='click-zk-full';
  else if(h.indexOf('zhuankuai.com/o/bread/uDJW8VBbP')!==-1)key='click-zk-checklist';

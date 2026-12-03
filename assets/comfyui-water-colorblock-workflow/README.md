@@ -1,47 +1,43 @@
-# 滨水展亭色块控制图 img2img + Canny ControlNet 工作流
+# ComfyUI img2img + Canny 控制工作流包
 
-这是一个原创、可公开使用的 ComfyUI 工作流示例，用简单色块控制图生成结构稳定的景观/建筑效果图。示例场景为自建滨水展亭测试场景，不含客户项目、他人毕设或第三方版权图像。
+同一套工作流骨架，两种用法。骨架只有一件事：latent 与 Canny 双路约束，先锁住构图和结构，再让提示词决定光、材质和氛围。
 
-## 文件怎么用
+## 用法一：参考照片氛围重绘（本包主打）
 
-- `water_pavilion_colorblock_img2img_controlnet.ui.json`：推荐。拖进 ComfyUI，或使用 File → Open 打开。
-- `water_pavilion_final_example_with_workflow.png`：也可以直接拖进 ComfyUI；图中已嵌入 workflow/prompt 元数据。
-- `water_pavilion_colorblock_img2img_controlnet.api.json`：API 格式，适合脚本或二次开发，不建议普通用户优先使用。
-- `water_pavilion_colorblock_control.png`：示例输入图。把图放入 ComfyUI 的 `input` 文件夹，或在 Load Image 节点重新上传。
-- `water_pavilion_final_preview.webp`：轻量预览图。
+文件：`atmosphere_photo_img2img_controlnet.ui.json`（拖进 ComfyUI）或 `.api.json`（脚本用）。
 
-## 需要的模型
+- 输入：你自己的照片、实景参考图或已有效果图（版权自负，别拿别人的图冒充原创）。
+- 参数关键：1280×928，denoise 0.50 起步，ControlNet strength 0.9，steps 42，cfg 5.0。
+- 效果：构图、建筑、树位尽量锁住，提示词只换光线氛围。黄昏、雨后清晨、蓝调傍晚、秋日、冬日，一段提示词一种光。
+- 蓝调傍晚这类大光比变化可以把 denoise 提到 0.55–0.56；超过 0.6 后要检查建筑本体有没有被改掉。
+- 如果需要更高展示分辨率，可在生成后用 Real-ESRGAN x4plus 或其他照片超分工具统一超分；不要用局部修图改变设计内容。
 
-工作流不捆绑模型。请按各自许可下载，并放到 ComfyUI 对应目录：
+## 用法二：色块/白模控制图真实化
 
-1. `RealVisXL_V4.0.safetensors`  
-   模型页：https://huggingface.co/SG161222/RealVisXL_V4.0
-2. `sdxl_canny_xinsir.safetensors`  
-   上游模型页：https://huggingface.co/xinsir/controlnet-canny-sdxl-1.0  
-   文件名可能因下载源不同而不同；如果下拉框里不是这个名字，在 ControlNet Loader 里手动选择对应 Canny 模型。
-3. `sdxl_vae_fp16_fix.safetensors`  
-   模型页：https://huggingface.co/madebyollin/sdxl-vae-fp16-fix
+文件：`water_pavilion_colorblock_img2img_controlnet.ui.json` / `.api.json`，示例输入 `water_pavilion_colorblock_control.png`。
 
-## 核心参数
+- 输入：白模截图、体块图或简单色块控制图（蓝色=水，绿色=树，浅色=铺装）。
+- 参数关键：denoise 0.8 左右，ControlNet strength 0.82，1152×768。
+- 输入越抽象，denoise 越要高；输入越是成品照片，denoise 越要低。这是整个包最重要的一句话。
 
-| 参数 | 值 | 为什么 |
-|---|---:|---|
-| 输入尺寸 | 1152 × 768 | 保持示例横向人视画幅 |
-| Canny | low 0.08 / high 0.32 | 提取清晰结构线 |
-| ControlNet strength | 0.88 | 强约束但保留一点真实化空间 |
-| denoise | 0.72 | 能替换材质和环境，又不至于完全重画 |
-| steps / cfg | 30 / 6 | 与 RealVisXL 常用写实设置接近 |
-| sampler / scheduler | dpmpp_2m / karras | 稳定、常用 |
-| seed | 20261205 | 固定复现实例 |
+## 需要的模型（不随包分发，按上游许可自行下载）
 
-## 这个方法解决什么
+- RealVisXL_V4.0.safetensors — https://huggingface.co/SG161222/RealVisXL_V4.0
+- sdxl_canny_xinsir.safetensors — https://huggingface.co/xinsir/controlnet-canny-sdxl-1.0
+- sdxl_vae_fp16_fix.safetensors — https://huggingface.co/madebyollin/sdxl-vae-fp16-fix
 
-纯白模能锁空间，但缺少水和植物等材质语义；简单色块控制图通常更稳。这个工作流适合已经有 SU、Rhino、Blender 或手工色块控制图的人，用它把空间关系传给 AI，同时尽量避免 AI 随意改屋顶、柱阵、平台、水面和汀步。
+## 复现实例参数
 
-它不适合直接“读懂”平面图，也不保证一次生成完美照片级结果。正确迭代顺序是先结构，再环境，再植物和人物；每轮只修一个重点。
+| 模式 | 输入尺寸 | Canny | ControlNet | denoise | steps/cfg | seed |
+| --- | --- | --- | --- | --- | --- | --- |
+| 照片重绘：黄昏/雨后 | 1280×928 | 0.08/0.32 | 0.90 | 0.50 | 42/5.0 | 64011/64012 |
+| 照片重绘：蓝调 | 1280×928 | 0.08/0.32 | 0.90 | 0.56 | 42/5.0 | 64013 |
+| 色块真实化 | 1152×768 | 0.08/0.32 | 0.82 | 0.82 | 34/6.5 | 42001 |
+
+sampler dpmpp_2m，scheduler karras。网页展示图在单次生成结果基础上统一做了 Real-ESRGAN x4plus 超分并缩回 2560×1856；没有局部修图、叠图或手动改设计。
 
 ## 许可与边界
 
-- 工作流 JSON、示例输入图和示例输出图：CC BY 4.0，可自由使用和改编，需保留作者署名“三橫王”和来源链接。
-- RealVisXL、xinsir ControlNet、SDXL VAE 等模型不随包分发，需遵守各自上游许可。
-- 示例场景为自建测试场景；不要把客户项目、他人毕设、竞赛图纸或未授权素材塞进这个公开示例后再冒充原创。
+- 工作流 JSON、色块示例输入图按 CC BY 4.0 分享，需保留署名"三橫王"与来源链接。
+- 网页演示用的摄影输入图来自 gooood 专业项目摄影（已在页面标注项目与事务所），仅作方法演示，不随本包分发；请勿下载后冒充原创或商用。
+- 你用自己的图生成的输出，使用权归你。

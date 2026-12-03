@@ -1,0 +1,157 @@
+{
+ "1": {
+  "inputs": {
+   "ckpt_name": "RealVisXL_V4.0.safetensors"
+  },
+  "class_type": "CheckpointLoaderSimple"
+ },
+ "2": {
+  "inputs": {
+   "vae_name": "sdxl_vae_fp16_fix.safetensors"
+  },
+  "class_type": "VAELoader"
+ },
+ "3": {
+  "inputs": {
+   "text": "Transform this daytime architectural photograph into golden hour dusk. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, composition, building geometry, timber roof, steel columns, glass facade positions, trees, lawn and the small sign letters on the grass. Change only the lighting and atmosphere: warm low sunset sun, warm orange sky, long soft shadows across the lawn, warm interior lights glowing through the glass facade, sunlit rim light on tree canopies. Photorealistic professional architectural photography, shot on a full-frame camera with a 35mm lens, sharp focus, fine wood grain, realistic foliage texture, natural imperfections, subtle film grain, high detail.",
+   "clip": [
+    "1",
+    1
+   ]
+  },
+  "class_type": "CLIPTextEncode"
+ },
+ "4": {
+  "inputs": {
+   "text": "low quality, blurry, distorted, deformed, watermark, text, cartoon, illustration, painting, oversaturated, miniature model, clay render, toy architecture, tilt-shift, plastic foliage, people crowds, pink furniture, magenta chairs, red sofas, extra buildings, structure change, different camera angle, cgi, 3d rendering, architectural visualization, unreal engine, octane render, video game, digital art, smooth plastic texture, waxy leaves, over-smoothed, muddy details",
+   "clip": [
+    "1",
+    1
+   ]
+  },
+  "class_type": "CLIPTextEncode"
+ },
+ "5": {
+  "inputs": {
+   "image": "your_reference_photo.jpg"
+  },
+  "class_type": "LoadImage"
+ },
+ "6": {
+  "inputs": {
+   "crop": "center",
+   "upscale_method": "lanczos",
+   "width": 1280,
+   "height": 928,
+   "image": [
+    "5",
+    0
+   ]
+  },
+  "class_type": "ImageScale"
+ },
+ "7": {
+  "inputs": {
+   "high_threshold": 0.32,
+   "low_threshold": 0.08,
+   "image": [
+    "6",
+    0
+   ]
+  },
+  "class_type": "Canny"
+ },
+ "8": {
+  "inputs": {
+   "control_net_name": "sdxl_canny_xinsir.safetensors"
+  },
+  "class_type": "ControlNetLoader"
+ },
+ "9": {
+  "inputs": {
+   "strength": 0.9,
+   "control_net": [
+    "8",
+    0
+   ],
+   "negative": [
+    "4",
+    0
+   ],
+   "start_percent": 0,
+   "image": [
+    "7",
+    0
+   ],
+   "end_percent": 1,
+   "positive": [
+    "3",
+    0
+   ]
+  },
+  "class_type": "ControlNetApplyAdvanced"
+ },
+ "10": {
+  "inputs": {
+   "vae": [
+    "2",
+    0
+   ],
+   "pixels": [
+    "6",
+    0
+   ]
+  },
+  "class_type": "VAEEncode"
+ },
+ "11": {
+  "inputs": {
+   "denoise": 0.5,
+   "seed": 64011,
+   "negative": [
+    "9",
+    1
+   ],
+   "cfg": 5.0,
+   "sampler_name": "dpmpp_2m",
+   "latent_image": [
+    "10",
+    0
+   ],
+   "positive": [
+    "9",
+    0
+   ],
+   "model": [
+    "1",
+    0
+   ],
+   "steps": 42,
+   "scheduler": "karras"
+  },
+  "class_type": "KSampler"
+ },
+ "12": {
+  "inputs": {
+   "samples": [
+    "11",
+    0
+   ],
+   "vae": [
+    "2",
+    0
+   ]
+  },
+  "class_type": "VAEDecode"
+ },
+ "13": {
+  "inputs": {
+   "images": [
+    "12",
+    0
+   ],
+   "filename_prefix": "atmosphere_rerender"
+  },
+  "class_type": "SaveImage"
+ }
+}

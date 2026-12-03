@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>景观环艺AI效果图提示词示例｜真实翻车修复与控制图写法</title>
-<meta name="description" content="三组可直接改写的景观环艺AI效果图控制图提示词示例，附本地SDXL实测：自由生成如何改跑设计，色块控制图与分轮修复怎样保住结构。">
+<meta name="description" content="三组可直接改写的景观环艺AI效果图控制图提示词示例，附本地SDXL实测：denoise 开多大决定图还是不是你的设计，以及分轮修复怎样保住结构。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://sanhengswang.github.io/design-hotspot/prompt-examples/">
 <link rel="icon" type="image/png" href="/design-hotspot/assets/ai-render-fixer-icon.png">
@@ -12,7 +12,7 @@
 <meta property="og:description" content="控制图提示词怎么写？三组原创示例，附翻车修复约束。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sanhengswang.github.io/design-hotspot/prompt-examples/">
-<meta property="og:image" content="https://sanhengswang.github.io/design-hotspot/assets/proof-water/water-final-stable.webp">
+<meta property="og:image" content="https://sanhengswang.github.io/design-hotspot/assets/proof-atmosphere/out-dusk.webp">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"景观环艺AI效果图提示词示例","inLanguage":"zh-CN","author":{"@type":"Person","name":"王涛"},"mainEntityOfPage":"https://sanhengswang.github.io/design-hotspot/prompt-examples/","about":["AI效果图","景观设计","控制图提示词","环境设计"],"isAccessibleForFree":true}
 </script>
@@ -25,7 +25,7 @@
 body{background:var(--paper);color:var(--ink);font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:980px;margin:auto;padding:0 22px}header{padding:54px 0 30px;border-bottom:1px solid var(--line)}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--accent2);text-transform:uppercase}h1{font-size:clamp(32px,5vw,58px);line-height:1.12;letter-spacing:-.04em;margin:10px 0 14px}.lede{font-size:18px;color:var(--muted);max-width:760px}.nav{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}.nav a,.nav span{border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:#fff;font-size:14px}.nav span{color:var(--muted)}
-main{padding:30px 0 60px}.note{border-left:4px solid var(--accent2);background:#fff;padding:15px 18px;margin:20px 0 28px}.grid{display:grid;gap:22px}.example{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 36px rgba(40,31,20,.06)}.example h2{font-size:26px;line-height:1.25;margin-bottom:8px}.tag{display:inline-block;border-radius:999px;background:#EDE4D4;color:#66523D;font-size:13px;padding:3px 9px;margin:0 6px 10px 0}.example h3{font-size:17px;margin:18px 0 7px}.prompt{white-space:pre-wrap;background:#11151A;color:#F3EFE7;border-radius:16px;padding:16px 18px;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:auto}.fix{border:1px dashed #B8A88F;border-radius:14px;padding:13px 15px;background:#FBF7EE;color:#423B32}.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.small{font-size:14px;color:var(--muted)}.proofgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0}.proofgrid figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.proofgrid img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.proofgrid figcaption{padding:10px 12px;font-size:13px;line-height:1.55;color:var(--muted)}.proofgrid .wide{grid-column:1/-1}.example ul{padding-left:1.25em}.example li{margin:6px 0}.cta{margin-top:32px;border-radius:22px;background:#17181A;color:#F7F3EA;padding:24px}.cta a{color:#FFD4A8;font-weight:800}.faq{margin-top:34px}.faq details{border-top:1px solid var(--line);padding:14px 0}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:800}.foot{margin-top:34px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+main{padding:30px 0 60px}.note{border-left:4px solid var(--accent2);background:#fff;padding:15px 18px;margin:20px 0 28px}.grid{display:grid;gap:22px}.example{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 36px rgba(40,31,20,.06)}.example h2{font-size:26px;line-height:1.25;margin-bottom:8px}.tag{display:inline-block;border-radius:999px;background:#EDE4D4;color:#66523D;font-size:13px;padding:3px 9px;margin:0 6px 10px 0}.example h3{font-size:17px;margin:18px 0 7px}.prompt{white-space:pre-wrap;background:#11151A;color:#F3EFE7;border-radius:16px;padding:16px 18px;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:auto}.fix{border:1px dashed #B8A88F;border-radius:14px;padding:13px 15px;background:#FBF7EE;color:#423B32}.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.small{font-size:14px;color:var(--muted)}.proofgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0}.proofgrid figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.proofgrid img{display:block;width:100%;height:auto;cursor:zoom-in;aspect-ratio:3/2;object-fit:cover}.proofgrid figcaption{padding:10px 12px;font-size:13px;line-height:1.55;color:var(--muted)}.proofgrid .wide{grid-column:1/-1}.example ul{padding-left:1.25em}.example li{margin:6px 0}.cta{margin-top:32px;border-radius:22px;background:#17181A;color:#F7F3EA;padding:24px}.cta a{color:#FFD4A8;font-weight:800}.faq{margin-top:34px}.faq details{border-top:1px solid var(--line);padding:14px 0}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:800}.foot{margin-top:34px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:760px){.cols,.proofgrid{grid-template-columns:1fr}header{padding-top:38px}.example{padding:19px}}
 </style>
 </head>
@@ -40,25 +40,23 @@ main{padding:30px 0 60px}.note{border-left:4px solid var(--accent2);background:#
 <div class="note"><strong>怎么用：</strong>先选一个最接近你控制图的示例，复制后替换材质、空间元素和氛围词。第一轮只追求“结构不变、材质真实”；如果出现偏差，再追加对应修复约束。不要每轮都整段重写。</div>
 <div class="grid">
 <section class="example">
-<span class="tag">本地实测</span><span class="tag">自建场景</span><span class="tag">翻车修复</span>
-<h2>实测：同一个滨水展亭，为什么会先翻车再修回来？</h2>
-<p class="small">下面使用的是提示词包内的自建滨水展亭测试场景，不含客户项目或他人作品。本地 SDXL + ControlNet 只用于验证“控制图约束”思路；不同云端模型效果会不同，但问题顺序基本相同。</p>
+<span class="tag">本地实测</span><span class="tag">denoise 参数</span><span class="tag">翻车修复</span>
+<h2>实测：denoise 开多大，决定图还是不是你的设计</h2>
+<p class="small">输入是同一张白天参考摄影，两次生成用完全相同的提示词、种子和 Canny 约束，唯一变量是 denoise。本地 SDXL 单次生成，统一超分；未局部修图。点击图片可打开 2560px 高清原图。参考摄影：麓湖红石 CorNori · 口口建筑，图源 gooood，仅作方法演示，侵删。</p>
 <div class="proofgrid">
-<figure><img src="../assets/proof-water/water-white-control.webp" alt="滨水展亭白模控制图" loading="lazy"><figcaption>1. 白模控制图：空间关系清楚，但几乎没有材质和环境语义。</figcaption></figure>
-<figure><img src="../assets/proof-water/water-drift-high-freedom.webp" alt="自由度过高导致结构漂移的AI效果图" loading="lazy"><figcaption>2. 自由度过高：画面好看了，但屋顶变厚、构图裁切、水面和汀步关系被改。</figcaption></figure>
-<figure><img src="../assets/proof-water/water-structure-first-pass.webp" alt="图生图硬约束后结构稳定但环境灰的AI效果图" loading="lazy"><figcaption>3. 改成图生图硬约束：屋顶、柱阵、平台和水池边界稳住了，但灰背景还没真实化。</figcaption></figure>
-<figure><img src="../assets/proof-water/water-colorblock-control.webp" alt="滨水展亭色块控制图" loading="lazy"><figcaption>4. 色块控制图：用简单颜色告诉 AI 哪里是水、树、平台和铺装，比纯白模语义更清楚。</figcaption></figure>
-<figure class="wide"><img src="../assets/proof-water/water-final-stable.webp" alt="色块控制图生成的结构稳定滨水展亭效果图" loading="lazy"><figcaption>5. 色块控制 + 分轮约束后：视角、屋顶、柱阵、台阶、平台、水面和汀步都保持稳定。树木仍偏简化，下一轮应只修植物层次，而不是整段重写。</figcaption></figure>
+<figure><img src="../assets/proof-atmosphere/ref-input-daytime.webp" alt="白天自然光下的木结构建筑摄影参考输入图" loading="lazy"><figcaption>1. 输入：白天参考摄影。构图、建筑、树位，是你要保住的全部东西。</figcaption></figure>
+<figure><img src="../assets/proof-atmosphere/out-drift-high-denoise.webp" alt="denoise过高导致建筑本体被重新设计的AI输出" loading="lazy"><figcaption>2. denoise 0.95：画面更"惊艳"了，但屋顶材质、柱式、基座和铺装全被重新设计——图越好看越危险，因为它已经不是你的方案。</figcaption></figure>
+<figure class="wide"><img src="../assets/proof-atmosphere/out-dusk.webp" alt="denoise适中时构图锁住只换黄昏氛围的AI输出" loading="lazy"><figcaption>3. denoise 0.50：同样的黄昏氛围，建筑、树位、草坪上的字母全部锁住。光换掉了，设计没动。</figcaption></figure>
 </div>
 <h3>这次实测说明什么</h3>
 <ul>
-<li>AI “画得漂亮”不等于保住了你的设计；第一优先永远是视角、边界和构件关系。</li>
-<li>纯白模能锁空间，但材质和环境语义太少；简单色块控制图往往更稳。</li>
-<li>一轮只修一个重点：先结构，再环境，再植物或人物。不要每次推翻整段提示词。</li>
+<li>denoise 是"改写权"的总开关：开得越高，AI 越有自由重画你的设计。</li>
+<li>输入越是成品照片，denoise 越要压低（0.50–0.56）；输入越抽象（白模、色块控制图），才需要拉高（0.8 左右）让它真实化材质。</li>
+<li>判断翻车不要看"好不好看"，要看构件还是不是你的——屋顶、柱列、边界、尺度。</li>
 </ul>
 <h3>可直接改写的下一轮修复约束</h3>
-<div class="fix">上一轮结果虽然结构基本稳定，但植物仍像简化模型。请保持当前相机视角、屋顶厚度、柱阵位置、平台边界、水面范围和汀步位置完全不变；只把乔木从球形简化体真实化为有枝干、有层次的自然景观树木，补充克制地被和柔和日光，不新增建筑、玻璃墙、人物或商业景观设施。</div>
-<p class="small">技术备注：本地测试使用 SDXL img2img + Canny ControlNet；最终色块版为 denoise 0.72、ControlNet 0.88。参数不是通用答案，真正可复用的是“先结构、后氛围、单变量修复”的顺序。同套工作流已整理成 <a href="../comfyui-water-workflow/">可免费下载的 ComfyUI 工作流</a>。</p>
+<div class="fix">上一轮结果虽然氛围好看，但建筑本体被重新设计了。请保持当前相机视角、屋顶形式与厚度、柱列位置、基座关系、铺装边界和树位完全不变；只把光线氛围调整为目标时间，不重画建筑，不新增构筑物、玻璃幕墙或商业景观设施。</div>
+<p class="small">技术备注：本地测试使用 SDXL img2img + Canny ControlNet（ControlNet strength 0.90，Canny 0.08/0.32，1280×928，两次生成同种子同提示词；网页展示统一做了 Real-ESRGAN 超分）。参数不是通用答案，真正可复用的是"先结构、后氛围、单变量修复"的顺序。同套工作流已整理成 <a href="../comfyui-water-workflow/">可免费下载的 ComfyUI 工作流</a>。</p>
 </section>
 <section class="example">
 <span class="tag">滨水步道</span><span class="tag">开放空间</span><span class="tag">白模控制图</span>
@@ -125,6 +123,24 @@ main{padding:30px 0 60px}.note{border-left:4px solid var(--accent2);background:#
 </section>
 <p class="foot">作者作品：<a rel="noopener" href="https://sanhengswang.github.io/wanggongzi/">岩头村环境设计作品站</a> · 更多方法：<a href="../control-image-guide/">SU白模控制图指南</a> · <a href="../drawing-layout-checklist/">图纸排版六项自检</a></p>
 </div></main>
+
+<script>
+(function(){
+function zoomable(img){
+ if(!img||img.closest('a'))return;
+ var a=document.createElement('a');
+ a.href=img.currentSrc||img.src;
+ a.target='_blank';
+ a.rel='noopener';
+ a.className='image-zoom-link';
+ a.setAttribute('aria-label','打开高清原图');
+ img.parentNode.insertBefore(a,img);
+ a.appendChild(img);
+}
+document.querySelectorAll('.proof-imgwrap img,.proofgrid img').forEach(zoomable);
+})();
+</script>
+
 <script>
 (function(){
 try{

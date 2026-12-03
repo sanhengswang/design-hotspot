@@ -1,17 +1,56 @@
 {
-  "created_at": "2026-12-03 14:12",
+  "created_at": "2026-12-03 16:05",
+  "updated_at": "2026-12-03 17:35",
+  "updated_for": "realism revision: higher-resolution photo re-render workflow, lower denoise, high ControlNet, optional photo upscaling; third-party-derived example images remain excluded from zip",
   "graph_errors": [],
-  "node_count": 16,
-  "link_count": 17,
-  "example_png_metadata_keys": [
-    "prompt",
-    "workflow"
-  ],
+  "modes": {
+    "atmosphere_photo_dusk_rain": {
+      "size": "1280x928",
+      "denoise": 0.5,
+      "controlnet_strength": 0.9,
+      "seed": "64011/64012",
+      "steps": 42,
+      "cfg": 5.0,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras"
+    },
+    "atmosphere_photo_bluehour": {
+      "size": "1280x928",
+      "denoise": 0.56,
+      "controlnet_strength": 0.9,
+      "seed": 64013,
+      "steps": 42,
+      "cfg": 5.0,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras"
+    },
+    "colorblock": {
+      "size": "1152x768",
+      "denoise": 0.82,
+      "controlnet_strength": 0.82,
+      "seed": 42001,
+      "steps": 34,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras"
+    }
+  },
+  "web_proof_postprocess": "single generation outputs upscaled with Real-ESRGAN x4plus and downscaled to 2560x1856 for web display; no local retouching or compositing",
   "files": [
     {
+      "name": "atmosphere_photo_img2img_controlnet.api.json",
+      "bytes": 3355,
+      "sha256": "f2a8e7d875df9c9154fe9e5e16f8a752775808c8afce6775e202c001a9075142"
+    },
+    {
+      "name": "atmosphere_photo_img2img_controlnet.ui.json",
+      "bytes": 16030,
+      "sha256": "cbff28d0e828c715b1f1487128bfcde1d2732dab047c3d02bad6264d893fa5ac"
+    },
+    {
       "name": "comfyui-water-colorblock-workflow.zip",
-      "bytes": 1620791,
-      "sha256": "ee6f8e1dff060456609729e743f1bde9a39aac73a48e5827841c32867b14e110"
+      "bytes": 521535,
+      "sha256": "00105016a6cab9b9cbd7a12a5d2a15866b0ddcc13a2a7aa6a567fa88a1d5eb8a"
     },
     {
       "name": "LICENSE.txt",
@@ -19,39 +58,24 @@
       "sha256": "85fe342cd81db4d8fe0616141f6139a9bc0e97280a37dc3d1cc9987d6bb38605"
     },
     {
-      "name": "manifest.json",
-      "bytes": 1601,
-      "sha256": "299b5a71f808b044ac8602484ca0f282648556358c8f412ffa5ab9e2720cb477"
-    },
-    {
       "name": "README.md",
-      "bytes": 2981,
-      "sha256": "937f4af0a98ba904f2e7de89ca6b20b8ac74d6aaf011d70bac6ae72497011eda"
+      "bytes": 2905,
+      "sha256": "0121b9a16339c39fcea0396da60765d4211d0cf823b691258806760e1101a46e"
     },
     {
       "name": "water_pavilion_colorblock_control.png",
-      "bytes": 723782,
-      "sha256": "b53ea395d72ba36b4e38f0cae673224df0588c84df178139e9b6d3c64dc633e5"
+      "bytes": 509358,
+      "sha256": "e686c35c1206a27c041cfe71ef844b62bb7c8a0452161240a3e418c3fcb317ef"
     },
     {
       "name": "water_pavilion_colorblock_img2img_controlnet.api.json",
-      "bytes": 4044,
-      "sha256": "a29c6780f2a236c82ac2b6929c8fa5ab678396e50b0dc0d2539132a5cc8f976e"
+      "bytes": 4214,
+      "sha256": "a60614965e8b94aa69430864cc00784b4be77b192f87c8edabc54408b81fbd8f"
     },
     {
       "name": "water_pavilion_colorblock_img2img_controlnet.ui.json",
-      "bytes": 19458,
-      "sha256": "30f1e5a44323f0401fa9a32e5674bd1ecaa64bbd816c416bbe188ee8ab1c6378"
-    },
-    {
-      "name": "water_pavilion_final_example_with_workflow.png",
-      "bytes": 863001,
-      "sha256": "8266af11d8ca518fa3d996f62d50650fff9b8444ec62e50bd93dbdb45eef3599"
-    },
-    {
-      "name": "water_pavilion_final_preview.webp",
-      "bytes": 37112,
-      "sha256": "00e451189756c0e22ca1376fda98ef2871c89606e24758e874c585988483f1ef"
+      "bytes": 16781,
+      "sha256": "ad3708b61f5e438d35a4eeb766e363d2d10c695c107bba92d4017d7dba687e5a"
     }
   ]
 }

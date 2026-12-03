@@ -13,7 +13,7 @@
   },
   "3": {
     "inputs": {
-      "text": "Transform this simple color-block architectural control image into a photorealistic full-size landscape architecture rendering. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, composition, pavilion geometry, floating flat roof thickness, timber column positions, open vertical timber screens, platform shape, still water pool boundary, stepping stones, benches, steps, tree positions and human scale elements. Do not add glass walls, doors, extra buildings or resort features. Replace the simple colors with realistic materials: light microcement roof, honey-colored timber columns and screens, dark mirror-like still water, light stone paving. Turn the simplified round trees into realistic layered landscape trees with natural branching and foliage, while keeping their positions and general massing. Add a natural daytime sky, soft morning sunlight, realistic reflections, shadows and outdoor ground planting. Quiet, clean, professional architectural visualization, photorealistic, high detail, no text, no watermark.",
+      "text": "Transform the simple flat color-block architectural control image into a full-size photorealistic outdoor landscape architecture visualization. Strictly preserve the exact camera angle, composition, thin floating roof geometry, timber column positions, vertical timber screen, platform footprint, entry steps, benches, still water basin boundary, stepping stones, tree positions and overall tree massing. This is image translation, not redesign. Replace the flat colors with real materials: thin pale microcement roof, warm honey timber columns with visible wood grain, light stone paving, natural dark still water, real grass and ground cover. Put the scene outdoors under a pale blue morning sky with soft natural daylight and realistic reflections. Turn the abstract green canopy masses into broad natural deciduous landscape trees with irregular edges, layered fine foliage texture and some visible branching, while keeping their positions and general size. Quiet professional architectural visualization, full-scale real landscape, clean and restrained, high detail, no text, no watermark.",
       "clip": [
         "1",
         1
@@ -23,7 +23,7 @@
   },
   "4": {
     "inputs": {
-      "text": "low quality, blurry, distorted, deformed, watermark, text, cartoon, oversaturated, miniature model, clay render, toy architecture, physical model, tilt-shift, low-poly trees, perfectly spherical trees, plastic foliage, glass walls, enclosed glass, doors, extra buildings, ocean, sea, infinity pool, resort pool, bright blue swimming pool, nightclub lighting, empty gray background",
+      "text": "watermark, text, logo, signature, copyright, low quality, blurry, distorted, deformed, cartoon, anime, illustration, flat vector, clay render, toy architecture, physical model, miniature model, tilt-shift, interior studio, seamless gray backdrop, gray wall, wooden roof, low-poly trees, perfectly spherical trees, lollipop trees, plastic foliage, flat circular leaf disks, glass walls, doors, extra buildings, ocean, sea, infinity pool, resort pool, bright blue swimming pool, people, oversaturated, nightclub lighting",
       "clip": [
         "1",
         1
@@ -69,7 +69,7 @@
   },
   "9": {
     "inputs": {
-      "strength": 0.88,
+      "strength": 0.82,
       "control_net": [
         "8",
         0
@@ -106,13 +106,13 @@
   },
   "11": {
     "inputs": {
-      "denoise": 0.72,
-      "seed": 20261205,
+      "denoise": 0.82,
+      "seed": 42001,
       "negative": [
         "9",
         1
       ],
-      "cfg": 6,
+      "cfg": 6.5,
       "sampler_name": "dpmpp_2m",
       "latent_image": [
         "10",
@@ -126,7 +126,7 @@
         "1",
         0
       ],
-      "steps": 30,
+      "steps": 34,
       "scheduler": "karras"
     },
     "class_type": "KSampler"
