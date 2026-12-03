@@ -636,8 +636,9 @@ function hit(key){
 var pvKey='pv-'+page;
 try{if(!sessionStorage.getItem(pvKey)){sessionStorage.setItem(pvKey,'1');hit(pvKey)}}catch(e){hit(pvKey)}
 document.addEventListener('click',function(ev){
- var t=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!t)return;
+ var t=ev.target&&ev.target.closest?ev.target.closest('a[href],button[id]'):null;if(!t)return;
  var h=t.href||'',key='';
+ if(t.tagName==='BUTTON'){var bid=t.id||'';if(bid==='make')key='event-generate-repair';else if(bid==='makeFresh')key='event-generate-fresh';else if(bid==='copy')key='event-copy-repair';else if(bid==='copyFresh')key='event-copy-fresh';}
  if(h.indexOf('zhuankuai.com/o/bread/uzTJbXQjn')!==-1)key='click-zk-trial';
  else if(h.indexOf('zhuankuai.com/o/bread/uMYAcqaU')!==-1)key='click-zk-full';
  else if(h.indexOf('zhuankuai.com/o/bread/uDJW8VBbP')!==-1)key='click-zk-checklist';
