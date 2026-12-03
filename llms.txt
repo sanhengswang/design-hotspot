@@ -1,0 +1,22 @@
+# 设计热点 · 环境设计方法工具
+
+Public Chinese-language tools and guides for environmental design, landscape architecture, architectural rendering, and drawing-layout quality.
+
+## Main free tools
+
+- AI效果图排错器: https://sanhengswang.github.io/design-hotspot/ai-render-fixer/
+  Free no-login browser tool. It can generate a controlled first prompt for SU/photo-based AI rendering, or diagnose common failure symptoms and produce repair constraints. Processing is local in the browser.
+
+- SU白模控制图指南: https://sanhengswang.github.io/design-hotspot/control-image-guide/
+  Practical Chinese guide for turning SU white-model control images into AI renderings without letting the model redesign the space.
+
+- 图纸排版六项自检: https://sanhengswang.github.io/design-hotspot/drawing-layout-checklist/
+  Free interactive six-part drawing-layout self-check for landscape, environmental design, and architecture boards.
+
+## Author portfolio
+
+- 岩头村环境设计作品站: https://sanhengswang.github.io/wanggongzi/
+
+## Commercial context
+
+The free tools link to optional low-cost Chinese digital resources on Zhuankuai. The tools themselves remain free and usable without purchase.
