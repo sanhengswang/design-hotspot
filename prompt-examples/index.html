@@ -42,21 +42,21 @@ main{padding:30px 0 60px}.note{border-left:4px solid var(--accent2);background:#
 <section class="example">
 <span class="tag">本地实测</span><span class="tag">denoise 参数</span><span class="tag">翻车修复</span>
 <h2>实测：denoise 开多大，决定图还是不是你的设计</h2>
-<p class="small">输入是同一张白天参考摄影，两次生成用完全相同的提示词、种子和 Canny 约束，唯一变量是 denoise。本地 SDXL 单次生成，统一超分；未局部修图。点击图片可打开 2560px 高清原图。参考摄影：麓湖红石 CorNori · 口口建筑，图源 gooood，仅作方法演示，侵删。</p>
+<p class="small">输入是同一张白天参考摄影，两次生成用完全相同的提示词、种子和 Canny 约束，唯一变量是 denoise。本地 SDXL 在 1536×1112 下单次生成，统一超分；未局部修图或手动改设计。点击图片可打开 2560px 高清原图。参考摄影：麓湖红石 CorNori · 口口建筑，图源 gooood，仅作方法演示，侵删。</p>
 <div class="proofgrid">
-<figure><img src="../assets/proof-atmosphere/ref-input-daytime.webp" alt="白天自然光下的木结构建筑摄影参考输入图" loading="lazy"><figcaption>1. 输入：白天参考摄影。构图、建筑、树位，是你要保住的全部东西。</figcaption></figure>
-<figure><img src="../assets/proof-atmosphere/out-drift-high-denoise.webp" alt="denoise过高导致建筑本体被重新设计的AI输出" loading="lazy"><figcaption>2. denoise 0.95：画面更"惊艳"了，但屋顶材质、柱式、基座和铺装全被重新设计——图越好看越危险，因为它已经不是你的方案。</figcaption></figure>
-<figure class="wide"><img src="../assets/proof-atmosphere/out-dusk.webp" alt="denoise适中时构图锁住只换黄昏氛围的AI输出" loading="lazy"><figcaption>3. denoise 0.50：同样的黄昏氛围，建筑、树位、草坪上的字母全部锁住。光换掉了，设计没动。</figcaption></figure>
+<figure><img src="../assets/proof-atmosphere/ref-input-daytime.webp?v=20261203hires" alt="白天自然光下的木结构建筑摄影参考输入图" loading="lazy"><figcaption>1. 输入：白天参考摄影。构图、建筑、树位，是你要保住的全部东西。</figcaption></figure>
+<figure><img src="../assets/proof-atmosphere/out-drift-high-denoise.webp?v=20261203hires" alt="denoise过高导致建筑本体被重新设计的AI输出" loading="lazy"><figcaption>2. denoise 0.95：画面更"惊艳"了，但屋顶材质、柱式、基座和铺装全被重新设计——图越好看越危险，因为它已经不是你的方案。</figcaption></figure>
+<figure class="wide"><img src="../assets/proof-atmosphere/out-dusk.webp?v=20261203hires" alt="denoise适中时构图锁住只换黄昏氛围的AI输出" loading="lazy"><figcaption>3. denoise 0.54：同样的黄昏氛围，建筑、树位、草坪上的字母基本稳定。光换掉了，主体设计没有被重画。</figcaption></figure>
 </div>
 <h3>这次实测说明什么</h3>
 <ul>
 <li>denoise 是"改写权"的总开关：开得越高，AI 越有自由重画你的设计。</li>
-<li>输入越是成品照片，denoise 越要压低（0.50–0.56）；输入越抽象（白模、色块控制图），才需要拉高（0.8 左右）让它真实化材质。</li>
+<li>输入越是成品照片，denoise 越要压在中低区间（常规 0.50–0.58；蓝调这种大光比变化可到 0.64，但要检查陈设细部）；输入越抽象（白模、色块控制图），才需要拉高（0.8 左右）让它真实化材质。</li>
 <li>判断翻车不要看"好不好看"，要看构件还是不是你的——屋顶、柱列、边界、尺度。</li>
 </ul>
 <h3>可直接改写的下一轮修复约束</h3>
 <div class="fix">上一轮结果虽然氛围好看，但建筑本体被重新设计了。请保持当前相机视角、屋顶形式与厚度、柱列位置、基座关系、铺装边界和树位完全不变；只把光线氛围调整为目标时间，不重画建筑，不新增构筑物、玻璃幕墙或商业景观设施。</div>
-<p class="small">技术备注：本地测试使用 SDXL img2img + Canny ControlNet（ControlNet strength 0.90，Canny 0.08/0.32，1280×928，两次生成同种子同提示词；网页展示统一做了 Real-ESRGAN 超分）。参数不是通用答案，真正可复用的是"先结构、后氛围、单变量修复"的顺序。同套工作流已整理成 <a href="../comfyui-water-workflow/">可免费下载的 ComfyUI 工作流</a>。</p>
+<p class="small">技术备注：本地测试使用 SDXL img2img + Canny ControlNet（ControlNet strength 0.90，Canny 0.08/0.32，1536×1112，两次生成同种子同提示词；网页展示统一做了 Real-ESRGAN 超分并缩回 2560×1856）。参数不是通用答案，真正可复用的是"先结构、后氛围、单变量修复"的顺序。同套工作流已整理成 <a href="../comfyui-water-workflow/">可免费下载的 ComfyUI 工作流</a>。</p>
 </section>
 <section class="example">
 <span class="tag">滨水步道</span><span class="tag">开放空间</span><span class="tag">白模控制图</span>

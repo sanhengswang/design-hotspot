@@ -1,6 +1,6 @@
 {
  "id": "84b9148f-29c9-4ac6-84cf-9534bb5d6829",
- "revision": 3,
+ "revision": 4,
  "last_node_id": 23,
  "last_link_id": 17,
  "nodes": [
@@ -217,10 +217,10 @@
     "Node name for S&R": "CLIPTextEncode"
    },
    "widgets_values": [
-    "Transform this daytime architectural photograph into golden hour dusk. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, composition, building geometry, timber roof, steel columns, glass facade positions, trees, lawn and the small sign letters on the grass. Change only the lighting and atmosphere: warm low sunset sun, warm orange sky, long soft shadows across the lawn, warm interior lights glowing through the glass facade, sunlit rim light on tree canopies. Photorealistic professional architectural photography, shot on a full-frame camera with a 35mm lens, sharp focus, fine wood grain, realistic foliage texture, natural imperfections, subtle film grain, high detail."
+    "Transform this daytime architectural photograph into golden hour dusk. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, composition, building geometry, timber roof, steel columns, glass facade positions, trees, lawn and the small sign letters on the grass. Change only the lighting and atmosphere: warm low sunset sun, warm orange sky, long soft shadows across the lawn, warm interior lights glowing through the glass facade, sunlit rim light on tree canopies. Preserve crisp photographic detail, natural leaf texture, clean glass reflections, realistic metal railing lines and material grain. Photorealistic professional architectural photography, cinematic golden hour light, ultra detailed, sharp focus."
    ],
    "widgets_values_named": {
-    "text": "Transform this daytime architectural photograph into golden hour dusk. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, composition, building geometry, timber roof, steel columns, glass facade positions, trees, lawn and the small sign letters on the grass. Change only the lighting and atmosphere: warm low sunset sun, warm orange sky, long soft shadows across the lawn, warm interior lights glowing through the glass facade, sunlit rim light on tree canopies. Photorealistic professional architectural photography, shot on a full-frame camera with a 35mm lens, sharp focus, fine wood grain, realistic foliage texture, natural imperfections, subtle film grain, high detail."
+    "text": "Transform this daytime architectural photograph into golden hour dusk. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, composition, building geometry, timber roof, steel columns, glass facade positions, trees, lawn and the small sign letters on the grass. Change only the lighting and atmosphere: warm low sunset sun, warm orange sky, long soft shadows across the lawn, warm interior lights glowing through the glass facade, sunlit rim light on tree canopies. Preserve crisp photographic detail, natural leaf texture, clean glass reflections, realistic metal railing lines and material grain. Photorealistic professional architectural photography, cinematic golden hour light, ultra detailed, sharp focus."
    },
    "color": "#232",
    "bgcolor": "#353"
@@ -263,10 +263,10 @@
     "Node name for S&R": "CLIPTextEncode"
    },
    "widgets_values": [
-    "low quality, blurry, distorted, deformed, watermark, text, cartoon, illustration, painting, oversaturated, miniature model, clay render, toy architecture, tilt-shift, plastic foliage, people crowds, pink furniture, magenta chairs, red sofas, extra buildings, structure change, different camera angle, cgi, 3d rendering, architectural visualization, unreal engine, octane render, video game, digital art, smooth plastic texture, waxy leaves, over-smoothed, muddy details"
+    "low quality, blurry, smeared, painterly, illustration, cartoon, waxy foliage, plastic trees, melted details, distorted architecture, warped mullions, deformed furniture, watermark, text, oversaturated, miniature model, clay render, toy architecture, tilt-shift, people crowds, pink furniture, magenta chairs, red sofas, extra buildings, structure change, different camera angle"
    ],
    "widgets_values_named": {
-    "text": "low quality, blurry, distorted, deformed, watermark, text, cartoon, illustration, painting, oversaturated, miniature model, clay render, toy architecture, tilt-shift, plastic foliage, people crowds, pink furniture, magenta chairs, red sofas, extra buildings, structure change, different camera angle, cgi, 3d rendering, architectural visualization, unreal engine, octane render, video game, digital art, smooth plastic texture, waxy leaves, over-smoothed, muddy details"
+    "text": "low quality, blurry, smeared, painterly, illustration, cartoon, waxy foliage, plastic trees, melted details, distorted architecture, warped mullions, deformed furniture, watermark, text, oversaturated, miniature model, clay render, toy architecture, tilt-shift, people crowds, pink furniture, magenta chairs, red sofas, extra buildings, structure change, different camera angle"
    },
    "color": "#223",
    "bgcolor": "#335"
@@ -311,14 +311,14 @@
    },
    "widgets_values": [
     "lanczos",
-    1280,
-    928,
+    1536,
+    1112,
     "center"
    ],
    "widgets_values_named": {
     "upscale_method": "lanczos",
-    "width": 1280,
-    "height": 928,
+    "width": 1536,
+    "height": 1112,
     "crop": "center"
    }
   },
@@ -542,22 +542,22 @@
     "Node name for S&R": "KSampler"
    },
    "widgets_values": [
-    64011,
+    64001,
     "fixed",
-    42,
-    5.0,
+    40,
+    5.5,
     "dpmpp_2m",
     "karras",
-    0.5
+    0.54
    ],
    "widgets_values_named": {
-    "seed": 64011,
+    "seed": 64001,
     "control_after_generate": "fixed",
-    "steps": 42,
-    "cfg": 5.0,
+    "steps": 40,
+    "cfg": 5.5,
     "sampler_name": "dpmpp_2m",
     "scheduler": "karras",
-    "denoise": 0.5
+    "denoise": 0.54
    },
    "color": "#322",
    "bgcolor": "#533"
@@ -693,7 +693,7 @@
     "text": ""
    },
    "widgets_values": [
-    "Method: for finished photos keep denoise low, around 0.50-0.56, and ControlNet high, around 0.9, so the building and planting survive. Raise denoise toward 0.8 only when the input is an abstract color-block or white-model control image. Change one variable per round. Optional: upscale the final image with a photo upscaler after generation."
+    "Method: for finished photos use direct high-resolution img2img, around 1536x1112, denoise 0.50-0.58 and ControlNet 0.9, so texture and structure survive. For a large blue-hour lighting shift, 0.64 can work, but inspect furniture and small details. If VRAM is limited, reduce to 1280x928 rather than raising denoise. Raise denoise toward 0.8 only when the input is an abstract color-block or white-model control image. Change one variable per round. Optional: upscale the final image with a photo upscaler after generation."
    ],
    "color": "#432",
    "bgcolor": "#654"

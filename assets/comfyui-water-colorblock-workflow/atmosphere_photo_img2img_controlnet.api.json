@@ -13,7 +13,7 @@
  },
  "3": {
   "inputs": {
-   "text": "Transform this daytime architectural photograph into golden hour dusk. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, composition, building geometry, timber roof, steel columns, glass facade positions, trees, lawn and the small sign letters on the grass. Change only the lighting and atmosphere: warm low sunset sun, warm orange sky, long soft shadows across the lawn, warm interior lights glowing through the glass facade, sunlit rim light on tree canopies. Photorealistic professional architectural photography, shot on a full-frame camera with a 35mm lens, sharp focus, fine wood grain, realistic foliage texture, natural imperfections, subtle film grain, high detail.",
+   "text": "Transform this daytime architectural photograph into golden hour dusk. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, composition, building geometry, timber roof, steel columns, glass facade positions, trees, lawn and the small sign letters on the grass. Change only the lighting and atmosphere: warm low sunset sun, warm orange sky, long soft shadows across the lawn, warm interior lights glowing through the glass facade, sunlit rim light on tree canopies. Preserve crisp photographic detail, natural leaf texture, clean glass reflections, realistic metal railing lines and material grain. Photorealistic professional architectural photography, cinematic golden hour light, ultra detailed, sharp focus.",
    "clip": [
     "1",
     1
@@ -23,7 +23,7 @@
  },
  "4": {
   "inputs": {
-   "text": "low quality, blurry, distorted, deformed, watermark, text, cartoon, illustration, painting, oversaturated, miniature model, clay render, toy architecture, tilt-shift, plastic foliage, people crowds, pink furniture, magenta chairs, red sofas, extra buildings, structure change, different camera angle, cgi, 3d rendering, architectural visualization, unreal engine, octane render, video game, digital art, smooth plastic texture, waxy leaves, over-smoothed, muddy details",
+   "text": "low quality, blurry, smeared, painterly, illustration, cartoon, waxy foliage, plastic trees, melted details, distorted architecture, warped mullions, deformed furniture, watermark, text, oversaturated, miniature model, clay render, toy architecture, tilt-shift, people crowds, pink furniture, magenta chairs, red sofas, extra buildings, structure change, different camera angle",
    "clip": [
     "1",
     1
@@ -41,8 +41,8 @@
   "inputs": {
    "crop": "center",
    "upscale_method": "lanczos",
-   "width": 1280,
-   "height": 928,
+   "width": 1536,
+   "height": 1112,
    "image": [
     "5",
     0
@@ -106,13 +106,13 @@
  },
  "11": {
   "inputs": {
-   "denoise": 0.5,
-   "seed": 64011,
+   "denoise": 0.54,
+   "seed": 64001,
    "negative": [
     "9",
     1
    ],
-   "cfg": 5.0,
+   "cfg": 5.5,
    "sampler_name": "dpmpp_2m",
    "latent_image": [
     "10",
@@ -126,7 +126,7 @@
     "1",
     0
    ],
-   "steps": 42,
+   "steps": 40,
    "scheduler": "karras"
   },
   "class_type": "KSampler"
