@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DESIGN HOTSPOT · 每日艺术设计热点</title>
-<meta name="description" content="每天抓取 6 个国际设计媒体，为每条报道生成专属角色插画。">
+<title>DESIGN HOTSPOT · 每日艺术设计热点与AI效果图工具</title>
+<meta name="description" content="每日国际设计热点聚合，并提供免费 AI效果图排错器、SU白模控制图指南和图纸排版自检工具。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sanhengswang.github.io/design-hotspot/">
 <style>
 :root{--bg:#FFFFFF;--ink:#0D0E10;--sub:#6E7480;--line:#E8E4DC;--accent:#F2545B;--paper:#F7F5F0;
   --ease:cubic-bezier(.19,.7,.22,1);--ease-out:cubic-bezier(.2,.7,.2,1)}
@@ -119,14 +121,14 @@ footer b{color:var(--ink)}
   .card a:hover .shot img{transform:none}
 }
 
-.toolstrip{padding:18px 34px 0;background:var(--bg)}
+.toolstrip{padding:18px 34px 0;background:var(--bg);display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .toolstrip a{display:flex;align-items:center;justify-content:space-between;gap:18px;text-decoration:none;color:var(--ink);
   border:2px solid var(--ink);border-radius:8px;padding:14px 18px;background:#F1F7EE;
   transition:background .2s ease,transform .2s ease}
 .toolstrip a:hover{background:#E4F0E2;transform:translateY(-1px)}
 .toolstrip strong{font-size:15px;letter-spacing:.02em}
 .toolstrip span{font-size:12px;color:var(--sub)}
-@media(max-width:720px){.toolstrip{padding:14px 18px 0}.toolstrip a{align-items:flex-start;flex-direction:column;gap:5px}}
+@media(max-width:720px){.toolstrip{padding:14px 18px 0;grid-template-columns:1fr}.toolstrip a{align-items:flex-start;flex-direction:column;gap:5px}}
 </style></head><body>
 <nav class="nav"><div class="nav-in">
   <span class="brand">Design&nbsp;Hotspot</span>
@@ -145,6 +147,14 @@ footer b{color:var(--ink)}
   <a href="./ai-render-fixer/">
     <strong>AI效果图排错器</strong>
     <span>免费在线生成提示词修复约束 · 免登录 · 本地处理</span>
+  </a>
+  <a href="./control-image-guide/">
+    <strong>SU白模控制图指南</strong>
+    <span>导出检查、分轮修改顺序、可复制六段式模板</span>
+  </a>
+  <a href="./drawing-layout-checklist/">
+    <strong>图纸排版六项自检</strong>
+    <span>输出前快速检查主题、锚点、路径、色彩和生活证据</span>
   </a>
 </aside>
 
