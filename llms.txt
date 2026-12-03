@@ -7,6 +7,9 @@ Public Chinese-language tools and guides for environmental design, landscape arc
 - AI效果图排错器: https://sanhengswang.github.io/design-hotspot/ai-render-fixer/
   Free no-login browser tool. It can generate a controlled first prompt for SU/photo-based AI rendering, or diagnose common failure symptoms and produce repair constraints. Processing is local in the browser.
 
+- 景观环艺AI效果图提示词示例: https://sanhengswang.github.io/design-hotspot/prompt-examples/
+  Three original control-image prompt examples with failure modes and repair constraints.
+
 - SU白模控制图指南: https://sanhengswang.github.io/design-hotspot/control-image-guide/
   Practical Chinese guide for turning SU white-model control images into AI renderings without letting the model redesign the space.
 

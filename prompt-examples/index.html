@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>景观环艺AI效果图提示词示例｜控制图写法与修复约束</title>
+<meta name="description" content="三组可直接改写的景观环艺AI效果图控制图提示词示例：滨水步道、社区庭院、建筑入口。附常见翻车原因和下一轮修复约束。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sanhengswang.github.io/design-hotspot/prompt-examples/">
+<link rel="icon" type="image/png" href="/design-hotspot/assets/ai-render-fixer-icon.png">
+<meta property="og:title" content="景观环艺AI效果图提示词示例">
+<meta property="og:description" content="控制图提示词怎么写？三组原创示例，附翻车修复约束。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sanhengswang.github.io/design-hotspot/prompt-examples/">
+<meta property="og:image" content="https://sanhengswang.github.io/design-hotspot/assets/ai-render-fixer-og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"景观环艺AI效果图提示词示例","inLanguage":"zh-CN","author":{"@type":"Person","name":"王涛"},"mainEntityOfPage":"https://sanhengswang.github.io/design-hotspot/prompt-examples/","about":["AI效果图","景观设计","控制图提示词","环境设计"],"isAccessibleForFree":true}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"这些提示词可以直接复制吗？","acceptedAnswer":{"@type":"Answer","text":"可以作为骨架，但必须按自己的控制图替换场景、材质和重点。不要把它当万能咒语。"}},{"@type":"Question","name":"为什么复制很长的提示词仍然翻车？","acceptedAnswer":{"@type":"Answer","text":"多数问题是约束顺序不清：没有先锁定视角、构图、空间比例和构件位置，模型就会把提示词当成重新设计的要求。"}}]}
+</script>
+<style>
+:root{--paper:#F7F3EA;--ink:#191A1C;--muted:#6E6A60;--line:#D9D1C1;--accent:#9F2D20;--accent2:#315D46;--card:#FFFDF8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:980px;margin:auto;padding:0 22px}header{padding:54px 0 30px;border-bottom:1px solid var(--line)}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--accent2);text-transform:uppercase}h1{font-size:clamp(32px,5vw,58px);line-height:1.12;letter-spacing:-.04em;margin:10px 0 14px}.lede{font-size:18px;color:var(--muted);max-width:760px}.nav{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}.nav a,.nav span{border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:#fff;font-size:14px}.nav span{color:var(--muted)}
+main{padding:30px 0 60px}.note{border-left:4px solid var(--accent2);background:#fff;padding:15px 18px;margin:20px 0 28px}.grid{display:grid;gap:22px}.example{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 36px rgba(40,31,20,.06)}.example h2{font-size:26px;line-height:1.25;margin-bottom:8px}.tag{display:inline-block;border-radius:999px;background:#EDE4D4;color:#66523D;font-size:13px;padding:3px 9px;margin:0 6px 10px 0}.example h3{font-size:17px;margin:18px 0 7px}.prompt{white-space:pre-wrap;background:#11151A;color:#F3EFE7;border-radius:16px;padding:16px 18px;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:auto}.fix{border:1px dashed #B8A88F;border-radius:14px;padding:13px 15px;background:#FBF7EE;color:#423B32}.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.small{font-size:14px;color:var(--muted)}.cta{margin-top:32px;border-radius:22px;background:#17181A;color:#F7F3EA;padding:24px}.cta a{color:#FFD4A8;font-weight:800}.faq{margin-top:34px}.faq details{border-top:1px solid var(--line);padding:14px 0}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:800}.foot{margin-top:34px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}header{padding-top:38px}.example{padding:19px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">CONTROL IMAGE PROMPT EXAMPLES</div>
+<h1>景观环艺 AI 效果图提示词示例</h1>
+<p class="lede">三组原创、可改写的控制图提示词。它们不是“万能咒语”，而是告诉你：怎样先锁住设计，再让 AI 真实化材质、光影、植物和氛围。</p>
+<div class="nav"><a href="./ai-render-fixer/">打开免费排错器</a><a href="./control-image-guide/">看控制图完整指南</a><span>浏览器本地使用 · 不上传图纸</span></div>
+</div></header>
+<main><div class="wrap">
+<div class="note"><strong>怎么用：</strong>先选一个最接近你控制图的示例，复制后替换材质、空间元素和氛围词。第一轮只追求“结构不变、材质真实”；如果出现偏差，再追加对应修复约束。不要每轮都整段重写。</div>
+<div class="grid">
+<section class="example">
+<span class="tag">滨水步道</span><span class="tag">开放空间</span><span class="tag">白模控制图</span>
+<h2>示例一：滨水步道与台阶式亲水平台</h2>
+<p class="small">适合：控制图里已经有明确步道、台阶、平台、水体边界，但材质和植物还没有真实化。</p>
+<h3>初版提示词</h3>
+<div class="prompt">请基于输入控制图进行图像编辑，而不是重新设计。严格保留原图的视角、构图、空间比例、步道走向、台阶层级、亲水平台位置、水体边界和主要构筑物轮廓，不移动、不删除、不新增大型构筑物。
+
+在原有空间结构基础上真实化材质、光影、植物和环境氛围。步道以浅色花岗岩和木质亲水平台为主，水面为自然深色镜面，有克制倒影；植物采用乔木、灌木和地被的自然层次，色彩清爽，不要花海式堆砌。
+
+光线为清晨柔和侧光，整体安静、干净、适合景观方案表达。人物只作为尺度参照，数量少，走在步道上，不占视觉中心。
+
+避免：改变岸线位置，增加桥梁、亭子、游船或大型商业建筑，把场景变成旅游景区宣传照，水面变成游泳池蓝色，台阶消失，植物遮挡主要通行路径，过度饱和，塑料质感。</div>
+<div class="cols">
+<div><h3>常见翻车</h3><p>水体被扩宽、台阶变平、岸边突然多桥或亭子、植物把步道遮住。</p></div>
+<div><h3>下一轮修复约束</h3><div class="fix">上一轮结果改变了岸线和水体边界。请回到输入控制图的空间结构：水面范围、岸线位置、台阶层级和步道宽度必须与原图一致，只调整材质、倒影和光线，不新增桥梁、亭子或游船。</div></div>
+</div>
+</section>
+<section class="example">
+<span class="tag">社区庭院</span><span class="tag">小尺度景观</span><span class="tag">生活氛围</span>
+<h2>示例二：社区庭院与宅间活动空间</h2>
+<p class="small">适合：住宅或社区内部小尺度空间，控制图里已有座凳、树池、铺装、儿童或老人活动区域。</p>
+<h3>初版提示词</h3>
+<div class="prompt">请把输入控制图作为严格的空间约束进行图像编辑。保留原有视角、建筑边界、庭院铺装分区、树池位置、座凳形式、活动场地大小和通行路径，不重新规划空间。
+
+在原有设计基础上补充真实材质和生活氛围。铺装以暖灰色透水砖和浅色石材为主，座凳为木质与浅灰混凝土结合，植物自然舒展，乔木提供遮阴但不遮挡建筑入口。光线为下午柔和自然光， shadows 清晰但不过重。
+
+可以少量加入使用痕迹，例如坐在边缘休息的人、推婴儿车的人、落在座凳上的书本或水杯，但人物数量必须少，尺度准确，不能遮挡主要空间关系。
+
+避免：把庭院变成商业广场，增加喷泉、雕塑、大型儿童设施、商业街或密集人群；不要改变建筑立面，不要新增廊架，不要让植物遮挡入口和主要通行路径。</div>
+<div class="cols">
+<div><h3>常见翻车</h3><p>小尺度庭院被拉成大广场，人物过多，儿童设施或廊架被擅自放大。</p></div>
+<div><h3>下一轮修复约束</h3><div class="fix">上一轮结果把庭院尺度放大了。请严格按输入控制图恢复小尺度社区庭院感：铺装分区、树池、座凳和通行路径位置不变；减少人物数量，不新增大型设施，只真实化材质和光线。</div></div>
+</div>
+</section>
+<section class="example">
+<span class="tag">建筑入口</span><span class="tag">景观节点</span><span class="tag">材质修正</span>
+<h2>示例三：建筑入口与前场景观节点</h2>
+<p class="small">适合：建筑入口、展示中心、小型公共建筑前场，控制图里建筑轮廓和入口位置必须稳定。</p>
+<h3>初版提示词</h3>
+<div class="prompt">请基于输入控制图进行图像编辑，优先保护建筑与入口空间关系。严格保留建筑轮廓、屋顶形式、入口位置、台阶数量、坡道方向、前场铺装边界和主要景观节点，不改变建筑体量。
+
+真实化建筑外立面与前场材质。建筑材质以米色石材、木纹或浅色金属板为主，玻璃有适度反射但不镜面失真；前场铺装干净克制，植被层次简洁，重点突出入口可达性和空间秩序。
+
+光线为上午自然光，阴影方向一致，整体气质安静、专业、适合方案表达。人物可有一到两位作为尺度参照，必须靠近入口或路径边缘，不占画面中心。
+
+避免：改变屋顶轮廓，增加楼层，移动入口，增加雨棚或大型标识，铺装变成复杂拼花，植物遮挡入口，玻璃反射过度，画面像商业效果图广告。</div>
+<div class="cols">
+<div><h3>常见翻车</h3><p>AI 改屋顶、入口移位、玻璃反光失真、前场被做成营销广告图。</p></div>
+<div><h3>下一轮修复约束</h3><div class="fix">上一轮结果改变了建筑本体。请只把输入图当作不可改变的建筑物约束：屋顶轮廓、楼层高度、入口位置和台阶坡道关系必须完全一致；本轮只修正材质、光线和前场植物，不重画建筑。</div></div>
+</div>
+</section>
+</div>
+<section class="cta">
+<h2>不想每次自己组织这些结构？</h2>
+<p>免费排错器可以按症状生成下一轮修复约束，也可以从零组合一版控制图初版提示词。若想先看整理好的场景模板和避坑清单，可以从 <a rel="noopener" href="https://zhuankuai.com/o/bread/uzTJbXQjn">¥1 试读篇</a> 开始，确认方法合适再决定是否需要完整版。</p>
+<p><a href="./ai-render-fixer/">打开 AI效果图排错器 →</a></p>
+</section>
+<section class="faq">
+<h2>常见问题</h2>
+<details><summary>这些提示词可以直接复制吗？</summary><p>可以作为骨架，但必须按自己的控制图替换场景、材质和重点。直接照抄通常只能得到“像某种景观”的图，不能稳定保住你的设计。</p></details>
+<details><summary>为什么提示词写得很长还是翻车？</summary><p>因为长不等于清楚。控制图任务要先写不能改什么，再写可以真实化什么；如果顺序反过来，模型会优先满足风格词，而不是空间约束。</p></details>
+<details><summary>一轮提示词应该修多少问题？</summary><p>尽量只修一个重点。比如这一轮先修材质，下一轮再修植物或人物。一次塞太多目标，容易让空间关系继续漂移。</p></details>
+</section>
+<p class="foot">作者作品：<a rel="noopener" href="https://sanhengswang.github.io/wanggongzi/">岩头村环境设计作品站</a> · 更多方法：<a href="./control-image-guide/">SU白模控制图指南</a> · <a href="./drawing-layout-checklist/">图纸排版六项自检</a></p>
+</div></main>
+<script>
+(function(){
+try{
+var NS='sanhengswang.github.io';
+var base='https://abacus.jasoncameron.dev/hit/'+NS+'/';
+function clean(s){return String(s).replace(/[^a-zA-Z0-9_.-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')}
+var path=location.pathname.replace(/\/index\.html$/,'').replace(/\/+$/,'');
+var page=clean((path||'/').split('/').filter(Boolean).join('-')||'root');
+function hit(key){
+ try{fetch(base+key,{mode:'cors',credentials:'omit',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){}
+}
+var pvKey='pv-'+page;
+try{if(!sessionStorage.getItem(pvKey)){sessionStorage.setItem(pvKey,'1');hit(pvKey)}}catch(e){hit(pvKey)}
+document.addEventListener('click',function(ev){
+ var t=ev.target&&ev.target.closest?ev.target.closest('a[href],button[id]'):null;if(!t)return;
+ var h=t.href||'',key='';
+ if(t.tagName==='BUTTON'){var bid=t.id||'';if(bid==='make')key='event-generate-repair';else if(bid==='makeFresh')key='event-generate-fresh';else if(bid==='copy')key='event-copy-repair';else if(bid==='copyFresh')key='event-copy-fresh';}
+ if(h.indexOf('zhuankuai.com/o/bread/uzTJbXQjn')!==-1)key='click-zk-trial';
+ else if(h.indexOf('zhuankuai.com/o/bread/uMYAcqaU')!==-1)key='click-zk-full';
+ else if(h.indexOf('zhuankuai.com/o/bread/uDJW8VBbP')!==-1)key='click-zk-checklist';
+ else if(h.indexOf('zhuankuai.com')!==-1)key='click-zk-other';
+ else if(h.indexOf('/design-hotspot/ai-render-fixer')!==-1)key='click-tool-fixer';
+ else if(h.indexOf('/design-hotspot/control-image-guide')!==-1)key='click-tool-control-guide';
+ else if(h.indexOf('/design-hotspot/drawing-layout-checklist')!==-1)key='click-tool-layout-checklist';
+ else if(h.indexOf('/wanggongzi/')!==-1)key='click-portfolio';
+ if(!key)return;
+ var sk='clk-'+key+'-'+page;
+ try{if(sessionStorage.getItem(sk))return;sessionStorage.setItem(sk,'1')}catch(e){}
+ hit(key);
+},true);
+}catch(e){}
+})();
+</script>
+</body>
+</html>
