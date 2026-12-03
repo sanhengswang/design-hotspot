@@ -10,6 +10,9 @@ Public Chinese-language tools and guides for environmental design, landscape arc
 - 景观环艺AI效果图提示词示例: https://sanhengswang.github.io/design-hotspot/prompt-examples/
   Three original control-image prompt examples with failure modes and repair constraints.
 
+- ComfyUI色块控制图效果图工作流: https://sanhengswang.github.io/design-hotspot/comfyui-water-workflow/
+  Free downloadable original ComfyUI workflow using color-block control images, SDXL img2img, and Canny ControlNet. Includes UI/API JSON, input example, and workflow-embedded PNG.
+
 - SU白模控制图指南: https://sanhengswang.github.io/design-hotspot/control-image-guide/
   Practical Chinese guide for turning SU white-model control images into AI renderings without letting the model redesign the space.
 

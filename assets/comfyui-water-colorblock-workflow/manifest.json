@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-12-03 14:12",
+  "graph_errors": [],
+  "node_count": 16,
+  "link_count": 17,
+  "example_png_metadata_keys": [
+    "prompt",
+    "workflow"
+  ],
+  "files": [
+    {
+      "name": "comfyui-water-colorblock-workflow.zip",
+      "bytes": 1620791,
+      "sha256": "ee6f8e1dff060456609729e743f1bde9a39aac73a48e5827841c32867b14e110"
+    },
+    {
+      "name": "LICENSE.txt",
+      "bytes": 410,
+      "sha256": "85fe342cd81db4d8fe0616141f6139a9bc0e97280a37dc3d1cc9987d6bb38605"
+    },
+    {
+      "name": "manifest.json",
+      "bytes": 1601,
+      "sha256": "299b5a71f808b044ac8602484ca0f282648556358c8f412ffa5ab9e2720cb477"
+    },
+    {
+      "name": "README.md",
+      "bytes": 2981,
+      "sha256": "937f4af0a98ba904f2e7de89ca6b20b8ac74d6aaf011d70bac6ae72497011eda"
+    },
+    {
+      "name": "water_pavilion_colorblock_control.png",
+      "bytes": 723782,
+      "sha256": "b53ea395d72ba36b4e38f0cae673224df0588c84df178139e9b6d3c64dc633e5"
+    },
+    {
+      "name": "water_pavilion_colorblock_img2img_controlnet.api.json",
+      "bytes": 4044,
+      "sha256": "a29c6780f2a236c82ac2b6929c8fa5ab678396e50b0dc0d2539132a5cc8f976e"
+    },
+    {
+      "name": "water_pavilion_colorblock_img2img_controlnet.ui.json",
+      "bytes": 19458,
+      "sha256": "30f1e5a44323f0401fa9a32e5674bd1ecaa64bbd816c416bbe188ee8ab1c6378"
+    },
+    {
+      "name": "water_pavilion_final_example_with_workflow.png",
+      "bytes": 863001,
+      "sha256": "8266af11d8ca518fa3d996f62d50650fff9b8444ec62e50bd93dbdb45eef3599"
+    },
+    {
+      "name": "water_pavilion_final_preview.webp",
+      "bytes": 37112,
+      "sha256": "00e451189756c0e22ca1376fda98ef2871c89606e24758e874c585988483f1ef"
+    }
+  ]
+}

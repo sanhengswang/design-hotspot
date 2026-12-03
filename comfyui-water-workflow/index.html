@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ComfyUI景观建筑效果图工作流｜色块控制图+ControlNet下载</title>
+<meta name="description" content="免费下载原创 ComfyUI 工作流：用简单色块控制图、SDXL img2img 和 Canny ControlNet 生成结构更稳定的景观建筑效果图。含输入图、UI/API JSON、嵌入工作流示例 PNG 与参数说明。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sanhengswang.github.io/design-hotspot/comfyui-water-workflow/">
+<link rel="icon" type="image/png" href="/design-hotspot/assets/ai-render-fixer-icon.png">
+<meta property="og:title" content="ComfyUI 色块控制图景观建筑效果图工作流">
+<meta property="og:description" content="原创实测工作流免费下载：色块控制图 + SDXL img2img + Canny ControlNet，先保结构，再真实化材质和环境。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sanhengswang.github.io/design-hotspot/comfyui-water-workflow/">
+<meta property="og:image" content="https://sanhengswang.github.io/design-hotspot/assets/proof-water/water-final-stable.webp">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ComfyUI景观建筑效果图工作流：色块控制图 + Canny ControlNet","inLanguage":"zh-CN","author":{"@type":"Person","name":"王涛"},"mainEntityOfPage":"https://sanhengswang.github.io/design-hotspot/comfyui-water-workflow/","about":["ComfyUI","ControlNet","SDXL","景观设计","建筑效果图","色块控制图"],"isAccessibleForFree":true,"datePublished":"2026-12-03","dateModified":"2026-12-03"},{"@type":"HowTo","name":"导入并运行色块控制图效果图工作流","inLanguage":"zh-CN","step":[{"@type":"HowToStep","name":"下载工作流包","text":"下载 ZIP 包，解压后得到 UI JSON、API JSON、示例输入图和嵌入工作流的示例 PNG。"},{"@type":"HowToStep","name":"准备模型","text":"安装 RealVisXL_V4.0、xinsir SDXL Canny ControlNet 和 sdxl_vae_fp16_fix，并放入 ComfyUI 对应模型目录。"},{"@type":"HowToStep","name":"导入工作流","text":"把 UI JSON 或嵌入工作流的示例 PNG 拖入 ComfyUI。"},{"@type":"HowToStep","name":"放入控制图","text":"把示例色块控制图放入 ComfyUI input 文件夹，或在 Load Image 节点重新上传自己的控制图。"},{"@type":"HowToStep","name":"运行并单变量迭代","text":"先确认结构稳定，再每轮只修环境、植物或人物中的一个重点。"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"这个工作流包含模型文件吗？","acceptedAnswer":{"@type":"Answer","text":"不包含。ZIP 只有工作流、示例输入输出和说明；RealVisXL、ControlNet 和 VAE 需要按上游许可自行下载。"}},{"@type":"Question","name":"API JSON 和 UI JSON 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"UI JSON 适合拖进 ComfyUI 编辑；API JSON 适合脚本或二次开发。普通用户优先使用 UI JSON 或嵌入工作流的 PNG。"}},{"@type":"Question","name":"它能直接把平面图变成效果图吗？","acceptedAnswer":{"@type":"Answer","text":"不能。它适合白模、体块或简单色块控制图，不负责理解复杂平面图语义。"}}]}]}
+</script>
+<style>
+:root{--paper:#F7F3EA;--ink:#191A1C;--muted:#6E6A60;--line:#D9D1C1;--accent:#9F2D20;--accent2:#315D46;--card:#FFFDF8;--dark:#17181A;--code:#11151A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible{outline:3px solid #C96342;outline-offset:3px}.wrap{max-width:1060px;margin:auto;padding:0 22px}header{padding:54px 0 30px;border-bottom:1px solid var(--line)}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--accent2);text-transform:uppercase}h1{font-size:clamp(32px,5vw,58px);line-height:1.12;letter-spacing:-.04em;margin:10px 0 14px}.lede{font-size:18px;color:var(--muted);max-width:790px}.nav{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}.nav a,.nav span{border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:#fff;font-size:14px;min-height:32px}.nav span{color:var(--muted)}
+main{padding:30px 0 60px}.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:stretch;margin:20px 0 28px}.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 36px rgba(40,31,20,.06)}.panel h2,.card h2{font-size:25px;line-height:1.28;margin-bottom:10px}.small{font-size:14px;color:var(--muted)}.download{display:grid;gap:10px;margin:18px 0}.download a{display:flex;justify-content:space-between;gap:14px;align-items:center;border:1px solid #BFAE96;border-radius:14px;padding:12px 14px;background:#fff;color:var(--ink);font-weight:750;min-height:48px}.download a strong{color:var(--accent2)}.download a span{font-size:13px;color:var(--muted);font-weight:500;text-align:right}.download a.primary{background:var(--dark);color:#FFF7E8;border-color:var(--dark)}.download a.primary strong,.download a.primary span{color:#FFD4A8}.hash{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);word-break:break-all}.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.compare img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.compare figcaption{padding:10px 12px;font-size:13px;line-height:1.55;color:var(--muted)}
+.notice{border-left:4px solid var(--accent);background:#fff;padding:15px 18px;margin:20px 0}.grid{display:grid;gap:22px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:20px}.steps{counter-reset:step;list-style:none;display:grid;gap:10px;margin-top:12px}.steps li{position:relative;padding:12px 12px 12px 48px;background:#fff;border:1px solid var(--line);border-radius:14px}.steps li:before{counter-increment:step;content:counter(step);position:absolute;left:13px;top:13px;width:24px;height:24px;border-radius:50%;background:var(--accent2);color:white;text-align:center;font:800 13px/24px sans-serif}table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;font-size:14px;table-layout:fixed}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}code{overflow-wrap:anywhere;word-break:break-all}.panel,.card,.twocol>*{min-width:0}th{background:#EDE4D4;color:#493F31}tr:last-child td{border-bottom:0}.code{font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);color:#F3EFE7;border-radius:14px;padding:13px 15px;overflow:auto}.flow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.flow span{border:1px solid #C9BBA4;background:#fff;border-radius:999px;padding:6px 10px;font-size:13px}.cta{margin-top:32px;border-radius:22px;background:var(--dark);color:#F7F3EA;padding:24px}.cta a{color:#FFD4A8;font-weight:800}.faq{margin-top:34px}.faq details{border-top:1px solid var(--line);padding:14px 0}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:800}.foot{margin-top:34px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:760px){.hero,.twocol,.compare{grid-template-columns:1fr}header{padding-top:38px}.panel,.card{padding:19px}.download a{align-items:flex-start;flex-direction:column;gap:3px}.download a span{text-align:left}table.models,table.models tbody,table.models tr,table.models td{display:block;width:100%}table.models thead{display:none}table.models tr{border-bottom:1px solid var(--line);padding:8px 0}table.models tr:last-child{border-bottom:0}table.models td{border-bottom:0;padding:5px 12px}table.models td:before{content:attr(data-label);display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:1px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">COMFYUI CONTROL IMAGE WORKFLOW</div>
+<h1>色块控制图 → 效果图：ComfyUI 工作流免费下载</h1>
+<p class="lede">一个已经本地跑通的原创 SDXL img2img + Canny ControlNet 工作流。它不是“万能咒语”，而是把视角、屋顶、柱阵、平台、水面和汀步先锁住，再真实化材质与环境。</p>
+<div class="nav"><a href="../assets/comfyui-water-colorblock-workflow/comfyui-water-colorblock-workflow.zip" download>下载 ZIP 包</a><a href="../prompt-examples/">看完整翻车修复实测</a><a href="../ai-render-fixer/">打开免费排错器</a><span>原创自建场景 · 无客户项目图</span></div>
+</div></header>
+<main><div class="wrap">
+<section class="hero" aria-labelledby="download-title">
+<div class="panel">
+<h2 id="download-title">下载什么</h2>
+<p class="small">ZIP 约 1.6 MB。推荐普通用户用 UI JSON 或嵌入工作流的 PNG；API JSON 留给脚本和二次开发。</p>
+<div class="download">
+<a class="primary" href="../assets/comfyui-water-colorblock-workflow/comfyui-water-colorblock-workflow.zip" download><strong>完整工作流包 ZIP</strong><span>UI/API JSON + 输入图 + 示例 PNG + 说明</span></a>
+<a href="../assets/comfyui-water-colorblock-workflow/water_pavilion_colorblock_img2img_controlnet.ui.json" download><strong>只要 UI workflow JSON</strong><span>拖进 ComfyUI 编辑</span></a>
+<a href="../assets/comfyui-water-colorblock-workflow/water_pavilion_final_example_with_workflow.png" download><strong>只要嵌入工作流 PNG</strong><span>可拖入 ComfyUI 还原节点</span></a>
+<a href="../assets/comfyui-water-colorblock-workflow/water_pavilion_colorblock_img2img_controlnet.api.json" download><strong>只要 API JSON</strong><span>脚本调用 / 二次开发</span></a>
+<a href="../assets/comfyui-water-colorblock-workflow/README.md" download><strong>查看离线 README</strong><span>模型、参数、许可与边界</span></a>
+</div>
+<p class="hash">ZIP SHA256：ee6f8e1dff060456609729e743f1bde9a39aac73a48e5827841c32867b14e110</p>
+</div>
+<div class="card" aria-labelledby="proof-title">
+<h2 id="proof-title">输入不是照片，也能给 AI 足够语义</h2>
+<div class="compare">
+<figure><img src="../assets/proof-water/water-colorblock-control.webp" alt="滨水展亭色块控制图，蓝色水面、绿色树木和浅色平台" width="960" height="640"><figcaption>输入：简单色块控制图。蓝色是水，绿色是树，浅色是平台/铺装。</figcaption></figure>
+<figure><img src="../assets/proof-water/water-final-stable.webp" alt="根据滨水展亭色块控制图生成的结构稳定效果图" width="1152" height="768" loading="lazy"><figcaption>输出：视角、屋顶、柱阵、台阶、平台、水面和汀步保持稳定；树木仍偏简化，页面不把它吹成完美照片。</figcaption></figure>
+</div>
+</div>
+</section>
+<div class="notice"><strong>先说清楚：</strong>这个包不包含模型文件，也不能把复杂平面图直接“读懂”成效果图。它适合白模、体块、SU/Rhino/Blender 截图或简单色块控制图。客户项目、他人毕设和未授权图纸不要塞进公开示例里冒充原创。</div>
+<div class="twocol">
+<section class="card">
+<h2>5 步跑起来</h2>
+<ol class="steps">
+<li>下载 ZIP 包并解压。</li>
+<li>安装 RealVisXL_V4.0、xinsir SDXL Canny ControlNet、sdxl_vae_fp16_fix。</li>
+<li>把 UI JSON 或嵌入工作流的示例 PNG 拖入 ComfyUI。</li>
+<li>把示例色块控制图放入 ComfyUI <span class="code" style="display:inline;padding:1px 5px;border-radius:6px">input</span> 文件夹，或在 Load Image 节点上传自己的控制图。</li>
+<li>运行后先检查结构，再每轮只修环境、植物或人物中的一个重点。</li>
+</ol>
+</section>
+<section class="card">
+<h2>工作流在做什么</h2>
+<div class="flow" aria-label="工作流节点顺序"><span>Load Image</span><span>→</span><span>Scale 1152×768</span><span>→</span><span>Canny 提线</span><span>→</span><span>ControlNet 0.88</span><span>→</span><span>VAE Encode</span><span>→</span><span>img2img denoise 0.72</span><span>→</span><span>Save</span></div>
+<p>关键在于两条路同时约束：一路把输入图编码进 latent，保留颜色和构图；另一路用 Canny 提取线条，通过 ControlNet 强化屋顶、柱阵、水面边界和汀步位置。</p>
+<p class="small">UI workflow 已在本地 ComfyUI 实测导入并执行：16 个界面节点、17 条连线、无缺失节点；可还原为 13 个执行节点，提交后 node_errors 为空并产出示例图。</p>
+</section>
+</div>
+<section class="card" style="margin-top:22px">
+<h2>模型与参数</h2>
+<div class="twocol">
+<div>
+<h3>需要自行下载的模型</h3>
+<table class="models"><thead><tr><th>文件</th><th>用途</th><th>来源</th></tr></thead><tbody>
+<tr><td data-label="文件"><code>RealVisXL_V4.0.safetensors</code></td><td data-label="用途">写实建筑/景观底模</td><td data-label="来源"><a rel="noopener" href="https://huggingface.co/SG161222/RealVisXL_V4.0">Hugging Face 模型页</a></td></tr>
+<tr><td data-label="文件"><code>sdxl_canny_xinsir.safetensors</code></td><td data-label="用途">Canny 线条硬约束</td><td data-label="来源"><a rel="noopener" href="https://huggingface.co/xinsir/controlnet-canny-sdxl-1.0">xinsir ControlNet</a></td></tr>
+<tr><td data-label="文件"><code>sdxl_vae_fp16_fix.safetensors</code></td><td data-label="用途">减少灰绿色偏色</td><td data-label="来源"><a rel="noopener" href="https://huggingface.co/madebyollin/sdxl-vae-fp16-fix">VAE 模型页</a></td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>复现实例参数</h3>
+<table><tbody>
+<tr><th>输入尺寸</th><td>1152 × 768</td></tr>
+<tr><th>Canny</th><td>low 0.08 / high 0.32</td></tr>
+<tr><th>ControlNet strength</th><td>0.88</td></tr>
+<tr><th>denoise</th><td>0.72</td></tr>
+<tr><th>steps / cfg</th><td>30 / 6</td></tr>
+<tr><th>sampler / scheduler</th><td>dpmpp_2m / karras</td></tr>
+<tr><th>seed</th><td>20261205</td></tr>
+</tbody></table>
+</div>
+</div>
+</section>
+<section class="card" style="margin-top:22px">
+<h2>为什么不用纯白模？</h2>
+<p>纯白模可以表达几何，但几乎不告诉 AI 哪里是水、树、铺装和天空。实测里，纯白模硬约束能稳住结构，却容易留下灰背景；简单色块控制图虽然“丑”，却能给模型更多语义，最后反而更稳。</p>
+<p>完整翻车序列在 <a href="../prompt-examples/">提示词示例与实测页</a>：自由度过高会怎样改跑设计，img2img 怎样先稳结构，色块控制图又怎样补上材质语义。</p>
+</section>
+<section class="cta">
+<h2>如果你不想每次自己拆这些约束</h2>
+<p>免费排错器可以按症状生成下一轮修复约束；¥1 试读篇整理了控制图方法、场景模板和避坑清单。先从免费工具或试读开始，确认方法适合你的图再决定是否需要完整版。</p>
+<p><a href="../ai-render-fixer/">打开 AI效果图排错器</a> · <a rel="noopener" href="https://zhuankuai.com/o/bread/uzTJbXQjn">看 ¥1 试读篇</a></p>
+</section>
+<section class="faq">
+<h2>常见问题</h2>
+<details><summary>这个工作流包含模型文件吗？</summary><p>不包含。ZIP 只有工作流、示例输入输出和说明；RealVisXL、ControlNet 和 VAE 需要按上游许可自行下载。</p></details>
+<details><summary>API JSON 和 UI JSON 有什么区别？</summary><p>UI JSON 适合拖进 ComfyUI 编辑；API JSON 适合脚本或二次开发。普通用户优先使用 UI JSON 或嵌入工作流的 PNG。</p></details>
+<details><summary>它能直接把平面图变成效果图吗？</summary><p>不能。它适合白模、体块或简单色块控制图，不负责理解复杂平面图语义。</p></details>
+<details><summary>可以商用吗？</summary><p>工作流 JSON、示例输入图和示例输出图按 CC BY 4.0 分享，可自由使用和改编，但需保留署名“三橫王”和来源链接。模型文件遵守各自上游许可。</p></details>
+</section>
+<p class="foot">作者作品：<a rel="noopener" href="https://sanhengswang.github.io/wanggongzi/">岩头村环境设计作品站</a> · 方法指南：<a href="../control-image-guide/">SU白模控制图指南</a> · <a href="../prompt-examples/">提示词示例与实测</a></p>
+</div></main>
+<script>
+(function(){
+try{
+var NS='sanhengswang.github.io';
+var base='https://abacus.jasoncameron.dev/hit/'+NS+'/';
+function clean(s){return String(s).replace(/[^a-zA-Z0-9_.-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')}
+var path=location.pathname.replace(/\/index\.html$/,'').replace(/\/+$/,'');
+var page=clean((path||'/').split('/').filter(Boolean).join('-')||'root');
+function hit(key){try{fetch(base+key,{mode:'cors',credentials:'omit',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){}}
+var pvKey='pv-'+page;
+try{if(!sessionStorage.getItem(pvKey)){sessionStorage.setItem(pvKey,'1');hit(pvKey)}}catch(e){hit(pvKey)}
+document.addEventListener('click',function(ev){
+ var t=ev.target&&ev.target.closest?ev.target.closest('a[href],button[id]'):null;if(!t)return;
+ var h=t.href||'',key='';
+ if(h.indexOf('comfyui-water-colorblock-workflow.zip')!==-1)key='event-download-workflow-zip';
+ else if(h.indexOf('water_pavilion_colorblock_img2img_controlnet.ui.json')!==-1)key='event-download-workflow-ui';
+ else if(h.indexOf('water_pavilion_final_example_with_workflow.png')!==-1)key='event-download-workflow-png';
+ else if(h.indexOf('water_pavilion_colorblock_img2img_controlnet.api.json')!==-1)key='event-download-workflow-api';
+ else if(h.indexOf('zhuankuai.com/o/bread/uzTJbXQjn')!==-1)key='click-zk-trial';
+ else if(h.indexOf('zhuankuai.com/o/bread/uMYAcqaU')!==-1)key='click-zk-full';
+ else if(h.indexOf('zhuankuai.com/o/bread/uDJW8VBbP')!==-1)key='click-zk-checklist';
+ else if(h.indexOf('zhuankuai.com')!==-1)key='click-zk-other';
+ else if(h.indexOf('/design-hotspot/ai-render-fixer')!==-1)key='click-tool-fixer';
+ else if(h.indexOf('/design-hotspot/control-image-guide')!==-1)key='click-tool-control-guide';
+ else if(h.indexOf('/design-hotspot/prompt-examples')!==-1)key='click-tool-prompt-examples';
+ else if(h.indexOf('/design-hotspot/drawing-layout-checklist')!==-1)key='click-tool-layout-checklist';
+ else if(h.indexOf('/wanggongzi/')!==-1)key='click-portfolio';
+ if(!key)return;
+ var sk='clk-'+key+'-'+page;
+ try{if(sessionStorage.getItem(sk))return;sessionStorage.setItem(sk,'1')}catch(e){}
+ hit(key);
+},true);
+}catch(e){}
+})();
+</script>
+</body>
+</html>

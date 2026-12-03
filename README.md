@@ -11,10 +11,15 @@
 | 工具 | 入口 | 适合什么时候用 |
 | --- | --- | --- |
 | AI效果图排错器 | https://sanhengswang.github.io/design-hotspot/ai-render-fixer/ | 已经有 SU / Rhino / Blender / 照片控制图，但 AI 出图漂移、塑料感、乱加场景 |
+| ComfyUI色块控制图工作流 | https://sanhengswang.github.io/design-hotspot/comfyui-water-workflow/ | 想直接下载并运行已实测的 SDXL img2img + Canny ControlNet 工作流 |
 | SU白模控制图指南 | https://sanhengswang.github.io/design-hotspot/control-image-guide/ | 想理解“控制图 + 分轮修改”的完整流程 |
 | 图纸排版六项自检 | https://sanhengswang.github.io/design-hotspot/drawing-layout-checklist/ | 输出图纸前快速检查主题、视觉锚点、阅读路径和图面秩序 |
 
 这些工具都在浏览器本地运行：**免登录、不上传图纸、不依赖服务器**。
+
+## 可下载的 ComfyUI 工作流
+
+`comfyui-water-workflow/` 提供一套原创滨水展亭色块控制图工作流：UI JSON、API JSON、示例输入图和嵌入工作流的 PNG。它使用 SDXL img2img + Canny ControlNet，已在本地 ComfyUI 实测导入并执行成功。适合想把“控制图约束”直接跑起来的人。
 
 ## AI效果图排错器能做什么
 

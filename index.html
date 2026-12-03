@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DESIGN HOTSPOT · 每日艺术设计热点与AI效果图工具</title>
-<meta name="description" content="每日国际设计热点聚合，并提供免费 AI效果图排错器、SU白模控制图指南和图纸排版自检工具。">
+<meta name="description" content="每日国际设计热点聚合，并提供免费 AI效果图排错器、ComfyUI控制图工作流、SU白模控制图指南和图纸排版自检工具。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://sanhengswang.github.io/design-hotspot/">
 <link rel="icon" type="image/png" href="/design-hotspot/assets/ai-render-fixer-icon.png">
@@ -160,6 +160,10 @@ footer b{color:var(--ink)}
   <a href="./prompt-examples/">
     <strong>提示词示例库</strong>
     <span>三组原创控制图提示词示例，附常见翻车原因与修复约束</span>
+  </a>
+  <a href="./comfyui-water-workflow/">
+    <strong>ComfyUI色块控制图工作流</strong>
+    <span>免费下载已实测的 SDXL img2img + Canny ControlNet 工作流</span>
   </a>
 </aside>
 
@@ -649,6 +653,8 @@ document.addEventListener('click',function(ev){
  else if(h.indexOf('zhuankuai.com')!==-1)key='click-zk-other';
  else if(h.indexOf('/design-hotspot/ai-render-fixer')!==-1)key='click-tool-fixer';
  else if(h.indexOf('/design-hotspot/control-image-guide')!==-1)key='click-tool-control-guide';
+ else if(h.indexOf('/design-hotspot/prompt-examples')!==-1)key='click-tool-prompt-examples';
+ else if(h.indexOf('/design-hotspot/comfyui-water-workflow')!==-1)key='click-tool-workflow';
  else if(h.indexOf('/design-hotspot/drawing-layout-checklist')!==-1)key='click-tool-layout-checklist';
  else if(h.indexOf('/wanggongzi/')!==-1)key='click-portfolio';
  if(!key)return;

@@ -34,7 +34,7 @@ main{padding:30px 0 60px}.note{border-left:4px solid var(--accent2);background:#
 <div class="kicker">CONTROL IMAGE PROMPT EXAMPLES</div>
 <h1>景观环艺 AI 效果图提示词示例</h1>
 <p class="lede">三组原创、可改写的控制图提示词。它们不是“万能咒语”，而是告诉你：怎样先锁住设计，再让 AI 真实化材质、光影、植物和氛围。</p>
-<div class="nav"><a href="./ai-render-fixer/">打开免费排错器</a><a href="./control-image-guide/">看控制图完整指南</a><span>浏览器本地使用 · 不上传图纸</span></div>
+<div class="nav"><a href="../ai-render-fixer/">打开免费排错器</a><a href="../control-image-guide/">看控制图完整指南</a><a href="../comfyui-water-workflow/">下载 ComfyUI 工作流</a><span>浏览器本地使用 · 不上传图纸</span></div>
 </div></header>
 <main><div class="wrap">
 <div class="note"><strong>怎么用：</strong>先选一个最接近你控制图的示例，复制后替换材质、空间元素和氛围词。第一轮只追求“结构不变、材质真实”；如果出现偏差，再追加对应修复约束。不要每轮都整段重写。</div>
@@ -58,7 +58,7 @@ main{padding:30px 0 60px}.note{border-left:4px solid var(--accent2);background:#
 </ul>
 <h3>可直接改写的下一轮修复约束</h3>
 <div class="fix">上一轮结果虽然结构基本稳定，但植物仍像简化模型。请保持当前相机视角、屋顶厚度、柱阵位置、平台边界、水面范围和汀步位置完全不变；只把乔木从球形简化体真实化为有枝干、有层次的自然景观树木，补充克制地被和柔和日光，不新增建筑、玻璃墙、人物或商业景观设施。</div>
-<p class="small">技术备注：本地测试使用 SDXL img2img + Canny ControlNet；最终色块版为 denoise 0.72、ControlNet 0.88。参数不是通用答案，真正可复用的是“先结构、后氛围、单变量修复”的顺序。</p>
+<p class="small">技术备注：本地测试使用 SDXL img2img + Canny ControlNet；最终色块版为 denoise 0.72、ControlNet 0.88。参数不是通用答案，真正可复用的是“先结构、后氛围、单变量修复”的顺序。同套工作流已整理成 <a href="../comfyui-water-workflow/">可免费下载的 ComfyUI 工作流</a>。</p>
 </section>
 <section class="example">
 <span class="tag">滨水步道</span><span class="tag">开放空间</span><span class="tag">白模控制图</span>
@@ -115,7 +115,7 @@ main{padding:30px 0 60px}.note{border-left:4px solid var(--accent2);background:#
 <section class="cta">
 <h2>不想每次自己组织这些结构？</h2>
 <p>免费排错器可以按症状生成下一轮修复约束，也可以从零组合一版控制图初版提示词。若想先看整理好的场景模板和避坑清单，可以从 <a rel="noopener" href="https://zhuankuai.com/o/bread/uzTJbXQjn">¥1 试读篇</a> 开始，确认方法合适再决定是否需要完整版。</p>
-<p><a href="./ai-render-fixer/">打开 AI效果图排错器 →</a></p>
+<p><a href="../ai-render-fixer/">打开 AI效果图排错器 →</a></p>
 </section>
 <section class="faq">
 <h2>常见问题</h2>
@@ -123,7 +123,7 @@ main{padding:30px 0 60px}.note{border-left:4px solid var(--accent2);background:#
 <details><summary>为什么提示词写得很长还是翻车？</summary><p>因为长不等于清楚。控制图任务要先写不能改什么，再写可以真实化什么；如果顺序反过来，模型会优先满足风格词，而不是空间约束。</p></details>
 <details><summary>一轮提示词应该修多少问题？</summary><p>尽量只修一个重点。比如这一轮先修材质，下一轮再修植物或人物。一次塞太多目标，容易让空间关系继续漂移。</p></details>
 </section>
-<p class="foot">作者作品：<a rel="noopener" href="https://sanhengswang.github.io/wanggongzi/">岩头村环境设计作品站</a> · 更多方法：<a href="./control-image-guide/">SU白模控制图指南</a> · <a href="./drawing-layout-checklist/">图纸排版六项自检</a></p>
+<p class="foot">作者作品：<a rel="noopener" href="https://sanhengswang.github.io/wanggongzi/">岩头村环境设计作品站</a> · 更多方法：<a href="../control-image-guide/">SU白模控制图指南</a> · <a href="../drawing-layout-checklist/">图纸排版六项自检</a></p>
 </div></main>
 <script>
 (function(){
@@ -148,6 +148,8 @@ document.addEventListener('click',function(ev){
  else if(h.indexOf('zhuankuai.com')!==-1)key='click-zk-other';
  else if(h.indexOf('/design-hotspot/ai-render-fixer')!==-1)key='click-tool-fixer';
  else if(h.indexOf('/design-hotspot/control-image-guide')!==-1)key='click-tool-control-guide';
+ else if(h.indexOf('/design-hotspot/prompt-examples')!==-1)key='click-tool-prompt-examples';
+ else if(h.indexOf('/design-hotspot/comfyui-water-workflow')!==-1)key='click-tool-workflow';
  else if(h.indexOf('/design-hotspot/drawing-layout-checklist')!==-1)key='click-tool-layout-checklist';
  else if(h.indexOf('/wanggongzi/')!==-1)key='click-portfolio';
  if(!key)return;

@@ -1,0 +1,157 @@
+{
+  "1": {
+    "inputs": {
+      "ckpt_name": "RealVisXL_V4.0.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple"
+  },
+  "2": {
+    "inputs": {
+      "vae_name": "sdxl_vae_fp16_fix.safetensors"
+    },
+    "class_type": "VAELoader"
+  },
+  "3": {
+    "inputs": {
+      "text": "Transform this simple color-block architectural control image into a photorealistic full-size landscape architecture rendering. This is an image editing task, not a redesign. Strictly preserve the exact camera angle, composition, pavilion geometry, floating flat roof thickness, timber column positions, open vertical timber screens, platform shape, still water pool boundary, stepping stones, benches, steps, tree positions and human scale elements. Do not add glass walls, doors, extra buildings or resort features. Replace the simple colors with realistic materials: light microcement roof, honey-colored timber columns and screens, dark mirror-like still water, light stone paving. Turn the simplified round trees into realistic layered landscape trees with natural branching and foliage, while keeping their positions and general massing. Add a natural daytime sky, soft morning sunlight, realistic reflections, shadows and outdoor ground planting. Quiet, clean, professional architectural visualization, photorealistic, high detail, no text, no watermark.",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "4": {
+    "inputs": {
+      "text": "low quality, blurry, distorted, deformed, watermark, text, cartoon, oversaturated, miniature model, clay render, toy architecture, physical model, tilt-shift, low-poly trees, perfectly spherical trees, plastic foliage, glass walls, enclosed glass, doors, extra buildings, ocean, sea, infinity pool, resort pool, bright blue swimming pool, nightclub lighting, empty gray background",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "5": {
+    "inputs": {
+      "image": "water_pavilion_colorblock_control.png"
+    },
+    "class_type": "LoadImage"
+  },
+  "6": {
+    "inputs": {
+      "crop": "center",
+      "upscale_method": "lanczos",
+      "width": 1152,
+      "height": 768,
+      "image": [
+        "5",
+        0
+      ]
+    },
+    "class_type": "ImageScale"
+  },
+  "7": {
+    "inputs": {
+      "high_threshold": 0.32,
+      "low_threshold": 0.08,
+      "image": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "Canny"
+  },
+  "8": {
+    "inputs": {
+      "control_net_name": "sdxl_canny_xinsir.safetensors"
+    },
+    "class_type": "ControlNetLoader"
+  },
+  "9": {
+    "inputs": {
+      "strength": 0.88,
+      "control_net": [
+        "8",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "start_percent": 0,
+      "image": [
+        "7",
+        0
+      ],
+      "end_percent": 1,
+      "positive": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "ControlNetApplyAdvanced"
+  },
+  "10": {
+    "inputs": {
+      "vae": [
+        "2",
+        0
+      ],
+      "pixels": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "VAEEncode"
+  },
+  "11": {
+    "inputs": {
+      "denoise": 0.72,
+      "seed": 20261205,
+      "negative": [
+        "9",
+        1
+      ],
+      "cfg": 6,
+      "sampler_name": "dpmpp_2m",
+      "latent_image": [
+        "10",
+        0
+      ],
+      "positive": [
+        "9",
+        0
+      ],
+      "model": [
+        "1",
+        0
+      ],
+      "steps": 30,
+      "scheduler": "karras"
+    },
+    "class_type": "KSampler"
+  },
+  "12": {
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "VAEDecode"
+  },
+  "13": {
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "filename_prefix": "water_pavilion_colorblock"
+    },
+    "class_type": "SaveImage"
+  }
+}

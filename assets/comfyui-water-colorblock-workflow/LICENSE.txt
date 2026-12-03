@@ -1,0 +1,8 @@
+Water pavilion color-block img2img + Canny ControlNet workflow
+
+Workflow JSON, example control image, and example output image are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+Attribution: 三橫王 / sanhengswang.github.io/design-hotspot/
+License: https://creativecommons.org/licenses/by/4.0/
+
+Model files are not included and remain subject to their upstream licenses.
